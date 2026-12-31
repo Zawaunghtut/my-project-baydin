@@ -1,0 +1,3 @@
+<resources>
+    <style name="Theme.MyProjectBaydin" parent="Theme.AppCompat.Light.NoActionBar" />
+</resources>

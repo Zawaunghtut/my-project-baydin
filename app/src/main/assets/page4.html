@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>မဟာကာလကြီး (Zodiac Version)</title>
+    <style>
+        :root { --line: #000; --planet: #1a237e; --lagna: #d32f2f; }
+        body { font-family: 'Pyidaungsu', sans-serif; background: #f4f4f4; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .container { width: 100%; max-width: 600px; border: 2px solid #000; padding: 20px; background: white; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        
+        .info-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; font-weight: bold; border-bottom: 1px solid #ddd; padding-bottom: 15px; }
+        .time-display { font-size: 18px; color: blue; }
+        .sunrise-display { display: flex; align-items: center; gap: 10px; }
+        
+        .fetch-btn { background: #2e7d32; color: white; border: none; padding: 8px 15px; border-radius: 4px; cursor: pointer; font-size: 12px; }
+
+        /* ဇာတာခွင် ဒီဇိုင်း */
+        .chart-wrapper { position: relative; width: 450px; height: 450px; border: 2px solid var(--line); background: #fff; margin: 0 auto; }
+        .chart-wrapper::before, .chart-wrapper::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .chart-wrapper::before { background: linear-gradient(to bottom right, transparent 49.7%, var(--line) 49.7%, var(--line) 50.3%, transparent 50.3%); }
+        .chart-wrapper::after { background: linear-gradient(to top right, transparent 49.7%, var(--line) 49.7%, var(--line) 50.3%, transparent 50.3%); }
+        .chart-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); width: 100%; height: 100%; }
+        .cell { border: 0.5px solid var(--line); position: relative; display: flex; justify-content: center; align-items: center; }
+        .center-cell { background: #eee; font-weight: bold; font-size: 24px; z-index: 5; border: 1px solid var(--line); }
+        .part { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 65px; height: 65px; z-index: 10; }
+        .p-top { top: 5px; } .p-bot { bottom: 10px; } .p-left { left: 65px; } .p-right { right: 50px; } 
+        .q-top { top: 5px; } .q-left { left: 5px; } .r-bot { bottom: 5px; } .r-left { left: 5px; } .s-bot { bottom: 10px; } .s-left { left: 5px; }
+        .sign-name { font-size: 11px; color: #444; font-weight: bold; background: rgba(255,255,255,0.8); padding: 1px 3px; border-radius: 3px; }
+        .planets { font-size: 19px; font-weight: bold; color: var(--planet); }
+        .lag-text { color: var(--lagna); font-size: 19px; font-weight: bold; }
+
+        /* Buttons Grid */
+        .btn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 25px; }
+        .btn { padding: 12px; border: 1px solid #000; background: #fff; cursor: pointer; font-weight: bold; font-size: 13px; }
+        #ans-panel { margin-top: 20px; padding: 20px; border: 2px solid #000; background: #fffde7; display: none; line-height: 1.8; }
+    </style>
+</head>
+<body>
+    <div class="container">     
+<a href="page2.html" style="padding: 10px; background: blue; color: white; text-decoration: none;">ဆန်းဗေဒင်</a>
+<a href="page3.html" style="padding: 10px; background: blue; color: white; text-decoration: none;">အင်္ဂဝိဇ္ဇာ</a>
+<a href="index.html" style="padding: 10px; background: blue; color: white; text-decoration: none;">မဟာဘုတ်</a>
+</div>
+    <div><h2>အတုလဆရာတော်ခင်ကြီးဖျော်</h2><h3>ဂြိုဟ်များ၏တည်နေရာလွဲနိုင်သည်</h3></div>
+
+<div class="container">
+    <div class="info-header">
+        <div><span>ဒေသစံတော်ချိန်</span><br><span id="localTime" class="time-display">--:--:--</span></div>
+        <div class="sunrise-display">
+            <div style="text-align: right;"><span>နေထွက်ချိန်</span><br><input type="time" id="sunrise" value="06:00" onchange="update()"></div>
+            <button class="fetch-btn" onclick="getLiveSunrise()">နေထွက်ချိန်ရယူရန်</button>
+        </div>
+    </div>
+
+    <div class="chart-wrapper">
+    <div class="chart-grid">
+        <div class="cell">
+            <div class="part p-top p-left" id="sign-1"><div class="planets"></div></div>
+            <div class="part r-bot r-left" id="sign-2"><div class="planets"></div></div>
+        </div>
+        <div class="cell" id="sign-0"><div class="planets"></div></div>
+        <div class="cell">
+            <div class="part p-top p-right" id="sign-11"><div class="planets"></div></div>
+            <div class="part p-bot p-left" id="sign-10"><div class="planets"></div></div>
+        </div>
+        <div class="cell" id="sign-3"><div class="planets"></div></div>
+        <div class="cell center-cell">ရာသီ </div>
+        <div class="cell" id="sign-9"><div class="planets"></div></div>
+        <div class="cell">
+            <div class="part q-top q-left" id="sign-4"><div class="planets"></div></div>
+            <div class="part p-bot p-right" id="sign-5"><div class="planets"></div></div>
+        </div>
+        <div class="cell" id="sign-6"><div class="planets"></div></div>
+        <div class="cell">
+            <div class="part p-top p-right" id="sign-8"><div class="planets"></div></div>
+            <div class="part s-bot s-left" id="sign-7"><div class="planets"></div></div>
+        </div>
+    </div>
+</div>
+
+    <div class="btn-grid">
+        <button class="btn" onclick="show('age')">လိင်နှင့် အရွယ်</button>
+        <button class="btn" onclick="show('news')">သတင်းစကား</button>
+        <button class="btn" onclick="show('health')">လူနာ (သေ/မသေ)</button>
+        <button class="btn" onclick="show('business')">ကိစ္စ (ဖြစ်/မဖြစ်)</button>
+        <button class="btn" onclick="show('win')">အနိုင်/အရှုံး</button>
+        <button class="btn" onclick="show('travel')">ခရီးသွားသူလာ/မလာ</button>
+        <button class="btn" onclick="show('lost')">ပျောက်ရှ ပစ္စည်းရှိမရှိ</button>
+        <button class="btn" onclick="show('all')">အားလုံးခြုံငုံ</button>
+    </div>
+    <div id="ans-panel"></div>
+</div>
+
+<script>
+    (function() {
+    // စက်ထဲမှာ ID ရှိပြီးသားလား ကြည့်မယ်၊ မရှိရင် အသစ်တစ်ခု ဆောက်မယ်
+    let uID = localStorage.getItem("device_unique_id");
+    if (!uID) {
+        // လူတစ်ဦးစီအတွက် မတူညီနိုင်တဲ့ ID တစ်ခုကို Random ထုတ်ပေးခြင်း
+        uID = "ID-" + Math.floor(Math.random() * 900000 + 100000); 
+        localStorage.setItem("device_unique_id", uID);
+    }
+
+    // ID ထဲက ဂဏန်းတွေကိုယူပြီး Secret Key တွက်တဲ့ပုံစံ (ဆရာ့စိတ်ကြိုက် ပြောင်းလို့ရပါတယ်)
+    const idDigits = uID.replace(/\D/g, ''); // ID ထဲက ဂဏန်းသီးသန့်ယူ
+    const secretHash = (parseInt(idDigits.slice(-3)) * 9 + 123).toString(); 
+
+    if (localStorage.getItem("app_auth_key") !== secretHash) {
+        document.body.innerHTML = `
+            <div style="text-align:center; margin-top:100px; font-family:sans-serif; padding:20px; line-height:1.6;">
+                <h2 style="color:red;">ဝင်ရောက်ခွင့် ကန့်သတ်ထားပါသည်</h2>
+                <p style="background:#eee; padding:15px; display:inline-block; border-radius:5px; font-size: 1.2em;">
+                    စက်၏ ID: <b style="color:blue;">${uID}</b>
+                </p>
+                <p>အထက်ပါ ID ကိုပေးပို့၍ အသုံးပြုခွင့် Key ကို ဝယ်ယူရန် <br> Viber <b>09697159190</b> သို့ဆက်သွယ်ပါ။</p>
+                <button id="auth-btn" style="padding:12px 25px; cursor:pointer; background:#3498db; color:white; border:none; border-radius:5px; font-size:1em;">Password ရိုက်ထည့်ရန်</button>
+            </div>
+        `;
+
+        document.getElementById('auth-btn').onclick = function() {
+            let key = prompt("အသုံးပြုခွင့် ကုဒ်နံပါတ် (Key) ကို ရိုက်ထည့်ပါ:");
+            if (key === secretHash) {
+                localStorage.setItem("app_auth_key", key);
+                alert("ကုဒ်နံပါတ် မှန်ကန်ပါသည်။ အားလုံးကို အသုံးပြုနိုင်ပါပြီ။");
+                location.reload();
+            } else {
+                alert("ကုဒ်နံပါတ် မမှန်ကန်ပါ။");
+            }
+        };
+        window.stop(); 
+    }
+})();
+    
+    const signs = ["မိဿ", "ပြိဿ", "မေထုန်", "ကရကဋ်", "သိဟ်", "ကန်", "တူ", "ဗြိစ္ဆာ", "ဓနု", "မကာရ", "ကုမ်", "မိန်"];
+
+    function calculatePlanets(date) {
+        const refDate = new Date('2026-02-03T12:00:00');
+        const diffDays = (date - refDate) / 86400000;
+        const configs = [
+            { id: "၁", speed: 0.9856, start: 289.7 }, { id: "၂", speed: 13.17639, start: 124.2 },
+            { id: "၃", speed: 0.75, start: 283.7 }, { id: "၄", speed: 1.6, start: 297.2 },
+            { id: "၅", speed: 0.083, start: 71.75 }, { id: "၆", speed: 1.25, start: 296.6 },
+            { id: "၀", speed: 0.033, start: 342.4 }, { id: "၈", speed: -0.0528, start: 303.2 }
+        ];
+        let posMap = {}; let sunLon = 0;
+        configs.forEach(p => {
+            let lon = (p.start + (p.speed * diffDays)) % 360;
+            if (lon < 0) lon += 360;
+            let idx = Math.floor(lon / 30);
+            if (!posMap[idx]) posMap[idx] = [];
+            posMap[idx].push(p.id);
+            if (p.id === "၁") sunLon = lon;
+        });
+        let rahuLon = (303.2 + (-0.0528 * diffDays)) % 360;
+        let ketuIdx = Math.floor(((rahuLon + 180) % 360 + 360) % 360 / 30);
+        if (!posMap[ketuIdx]) posMap[ketuIdx] = [];
+        posMap[ketuIdx].push("၉");
+        return { posMap, sunLon };
+    }
+
+    async function getLiveSunrise() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(async (pos) => {
+                const res = await fetch(`https://api.sunrise-sunset.org/json?lat=${pos.coords.latitude}&lng=${pos.coords.longitude}&formatted=0`);
+                const data = await res.json();
+                const sunriseDate = new Date(data.results.sunrise);
+                document.getElementById('sunrise').value = sunriseDate.getHours().toString().padStart(2, '0') + ":" + sunriseDate.getMinutes().toString().padStart(2, '0');
+                update();
+            });
+        }
+    }
+
+    function update() {
+        const now = new Date();
+        document.getElementById('localTime').innerText = now.toLocaleTimeString();
+        const data = calculatePlanets(now);
+        const [sh, sm] = document.getElementById('sunrise').value.split(':').map(Number);
+        const sTime = new Date(now); sTime.setHours(sh, sm, 0, 0);
+
+        let timeDiffMinutes = (now.getTime() - sTime.getTime()) / 60000;
+        let sunSignIdx = Math.floor(data.sunLon / 30);
+        let lagnaIdx = (timeDiffMinutes < 0) ? sunSignIdx : (sunSignIdx + 1 + Math.floor(timeDiffMinutes / 120)) % 12;
+
+        for (let i = 0; i < 12; i++) {
+            const cell = document.getElementById(`sign-${i}`);
+            if (cell) {
+                const pDiv = cell.querySelector('.planets');
+                let pStr = (data.posMap[i] || []).sort().join("");
+                let lagHtml = (i === lagnaIdx) ? "<span class='lag-text'>လ</span>" : "";
+                pDiv.innerHTML = pStr + lagHtml;
+            }
+        }
+    }
+
+    function show(t) {
+        const p = document.getElementById('ans-panel');
+        p.style.display = "block";
+        const now = new Date();
+        const data = calculatePlanets(now);
+        const [sh, sm] = document.getElementById('sunrise').value.split(':').map(Number);
+        const sTime = new Date(now); sTime.setHours(sh, sm, 0, 0);
+        let timeDiff = (now.getTime() - sTime.getTime()) / 60000;
+        let sunSignIdx = Math.floor(data.sunLon / 30);
+        let lagnaIdx = (timeDiff < 0) ? sunSignIdx : (sunSignIdx + 1 + Math.floor(timeDiff / 120)) % 12;
+        let lagnaName = signs[lagnaIdx];
+
+        let type = ["မိဿ", "ကရကဋ်", "တူ", "မကာရ"].includes(lagnaName) ? "dwaya" : ["ပြိဿ", "သိဟ်", "ဗြိစ္ဆာ", "ကုမ်"].includes(lagnaName) ? "barhi" : "abantaya";
+        
+        const preds = {
+            age: { dwaya: "👤 ယောက်ျား၊ အကြီး", barhi: "👤 မိန်းမ၊ အလတ်", abantaya: "👤 နပုန်း၊ အငယ်" },
+            news: { dwaya: "📢 တဝက်မှန်", barhi: "📢 မှန်သည်", abantaya: "📢 မမှန်" },
+            health: { dwaya: "🏥 နာတာရှည်", barhi: "🏥 မ သေ", abantaya: "🏥 သေမည် " },
+            win: { dwaya: "🏆 သရေ", barhi: "🏆 နိုင်/ အောင်", abantaya: "🏆 ရှုံး" },
+            lost: { dwaya: "🔑 တဝက်ကျန်", barhi: "🔑 အားလုံးရှိ", abantaya: "🔑 အားလုံးမရှိ" },
+            travel: { dwaya: "✈️ လမ်းခုလတ်တွင် ကြန့်ကြာနေ", barhi: "✈️ လာနေပြီ", abantaya: "✈️ လာရန်မကြံသေး" },
+            business: { dwaya: "💼 တဝက်တပျက်", barhi: "💼 ဖြစ်", abantaya: "💼 မဖြစ်" },
+            all: { dwaya: "✨ ဒွါရလဂ် ဖြစ်၍ တဝက်သာ ဖြစ်ထွန်းပါမည်။", barhi: "✨ ဗာဟိလဂ် ဖြစ်၍ အောင်မြင်ပါမည်။", abantaya: "✨ အဗ္တန္တရလဂ် ဖြစ်၍ အခက်အခဲရှိပါသည်။" }
+        };
+        const labels = { dwaya: "ဒွါရလဂ်", barhi: "ဗာဟိလဂ်", abantaya: "အဗ္တန္တရလဂ်" };
+        p.innerHTML = `<b>လက်ရှိလဂ်: ${lagnaName} (${labels[type]})</b><hr>` + preds[t][type];
+    }
+
+    setInterval(update, 1000);
+    update();
+    // Right-click (ညာကလစ်) ကို ပိတ်ထားရန်
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        alert("မူပိုင်ခွင့်အရ ညာကလစ်နှိပ်ခြင်းကို ခွင့်မပြုပါ။");
+    });
+
+    // Keyboard Shortcuts (F12, Ctrl+Shift+I, Ctrl+U) များကို ပိတ်ရန်
+    document.onkeydown = function(e) {
+        if (e.keyCode == 123) { // F12
+            return false;
+        }
+        if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) { // Ctrl+Shift+I
+            return false;
+        }
+        if (e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) { // Ctrl+Shift+C
+            return false;
+        }
+        if (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) { // Ctrl+Shift+J
+            return false;
+        }
+        if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) { // Ctrl+U (View Source)
+            return false;
+        }
+    };
+</script>
+</body>
+</html>

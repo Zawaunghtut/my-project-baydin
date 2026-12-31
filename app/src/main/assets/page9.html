@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>မဟာဘုတ် ပက္ခတ်လွတ် အမည်ပေးစနစ် • ဆရာဇော်</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --ruby-deep: #701c1c; --gold-burmese: #e6b422; --jade-royal: #1b4f4b;
+            --ivory-old: #fdf8ed; --lacquer-black: #1e1b1b; --sandalwood: #b67b44;
+            --shadow-intense: 0 20px 35px -8px rgba(0,0,0,0.8);
+            --border-golden: 1px solid rgba(230, 180, 34, 0.4);
+        }
+        body {
+            font-family: 'Noto Sans Myanmar', sans-serif;
+            background: radial-gradient(circle at 30% 20%, #2c1515, #120a0a);
+            min-height: 100vh; display: flex; justify-content: center; align-items: center;
+            padding: 20px; color: var(--ivory-old);
+        }
+        .container {
+            max-width: 800px; width: 100%; background: rgba(27, 18, 18, 0.85);
+            backdrop-filter: blur(14px) saturate(180%);
+            border: var(--border-golden); border-radius: 56px 16px 56px 16px;
+            padding: 42px 36px; box-shadow: var(--shadow-intense), inset 0 0 0 1px rgba(230, 180, 34, 0.2);
+            position: relative;
+        }
+        .container::before {
+            content: ""; position: absolute; top: 12px; left: 12px; right: 12px; bottom: 12px;
+            border: 1px dashed rgba(230, 180, 34, 0.3); border-radius: 48px 12px 48px 12px; pointer-events: none;
+        }
+        h2 {
+            color: var(--gold-burmese); font-size: 2rem; display: flex; justify-content: center;
+            align-items: center; gap: 16px; margin-bottom: 30px; letter-spacing: 4px;
+            text-shadow: 0 0 12px #a8791e, 0 4px 10px #00000080;
+            border-bottom: 2px solid var(--sandalwood); padding-bottom: 18px; font-weight: 700; flex-wrap: wrap;
+        }
+        h2 i { color: var(--ruby-deep); filter: drop-shadow(0 0 8px #e6b422); font-size: 2rem; }
+        
+        .input-group { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+        .input-item { display: flex; flex-direction: column; }
+        label {
+            display: flex; align-items: center; gap: 8px; color: var(--ivory-old); font-size: 0.95rem;
+            font-weight: 500; margin-bottom: 8px; padding-left: 6px; letter-spacing: 1.2px; text-shadow: 0 0 5px #000;
+        }
+        label i { color: var(--gold-burmese); font-size: 1rem; }
+        input, select {
+            width: 100%; padding: 14px 16px; background: #1f2e2a; border: 2px solid #aa7c4a;
+            border-radius: 40px 8px 40px 8px; color: #fff9eb; font-size: 1.1rem; font-family: inherit;
+            outline: none; transition: all 0.2s ease;
+            box-shadow: inset 0 6px 12px rgba(0,0,0,0.7), 0 4px 0 #5a4027;
+        }
+        input:focus, select:focus {
+            border-color: var(--gold-burmese); background: #184440;
+            box-shadow: 0 0 0 5px rgba(230, 180, 34, 0.15), inset 0 2px 0 #ebc047, 0 4px 0 #4f3820;
+            border-radius: 32px 12px 32px 12px;
+        }
+        
+        .gender-time-row {
+            display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 28px;
+        }
+        
+        button {
+            width: 100%; background: radial-gradient(circle at 30% 20%, #f3cf7a, #b3632b);
+            border: none; padding: 20px 16px; font-size: 1.6rem; font-weight: 800; color: #1c1a14;
+            border-radius: 80px 14px 80px 14px; letter-spacing: 6px;
+            border-bottom: 8px solid #5a3a1e; border-right: 6px solid #6b4a2a;
+            transition: all 0.06s linear; display: flex; align-items: center; justify-content: center; gap: 18px;
+            cursor: pointer; text-shadow: 0 3px 10px #ffe19e;
+            box-shadow: 0 14px 0 #2b1f13, 0 20px 35px black; margin-top: 8px;
+        }
+        button:hover {
+            transform: translateY(6px); border-bottom-width: 3px; border-right-width: 3px;
+            box-shadow: 0 0 40px #ffb84d, 0 6px 0 #2b1f13, 0 20px 30px black;
+            background: radial-gradient(circle at 70% 70%, #ffdc97, #c47a42); color: #040a08;
+        }
+        button i { font-size: 1.8rem; color: #2c1e0e; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.6)); }
+        
+        .result-card {
+            margin-top: 35px; background: linear-gradient(145deg, rgba(112, 28, 28, 0.2), rgba(27, 79, 75, 0.25));
+            backdrop-filter: blur(10px); padding: 24px 22px;
+            border-radius: 50px 12px 50px 12px; border-left: 12px solid var(--gold-burmese);
+            border-bottom: 3px solid #b67b44;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.5), 0 12px 28px black;
+        }
+        .birth-name {
+            font-size: 2.2rem; font-weight: 800; color: var(--gold-burmese);
+            text-shadow: 0 0 25px #c67d2b, 0 0 45px #301a0a; margin-bottom: 10px; letter-spacing: 6px;
+        }
+        .detail-text {
+            font-size: 1.2rem; color: #fff2d4; border-top: 2px solid var(--gold-burmese);
+            border-bottom: 2px solid var(--gold-burmese); padding: 14px 0;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+        }
+        
+        .name-checker {
+            background: rgba(0,0,0,0.3); padding: 24px; border-radius: 40px 8px 40px 8px;
+            margin: 25px 0; border: 1px solid var(--gold-burmese);
+        }
+        .name-input-group {
+            display: flex; gap: 16px; align-items: flex-end;
+        }
+        .name-input-field {
+            flex: 1;
+        }
+        .check-btn {
+            background: radial-gradient(circle at 30% 20%, #f3cf7a, #b3632b);
+            border: none; padding: 14px 24px; font-size: 1.2rem; font-weight: 700;
+            border-radius: 50px 8px 50px 8px; border-bottom: 6px solid #5a3a1e;
+            color: #1c1a14; cursor: pointer; display: flex; align-items: center; gap: 10px;
+            box-shadow: 0 8px 0 #2b1f13, 0 10px 25px black;
+        }
+        .check-btn:hover {
+            transform: translateY(4px); border-bottom-width: 3px;
+            box-shadow: 0 4px 0 #2b1f13, 0 0 30px #ffb84d;
+        }
+        .result-badge {
+            margin-top: 16px; padding: 16px; border-radius: 30px 6px 30px 6px;
+            font-size: 1.2rem; font-weight: 600; text-align: center;
+            display: flex; align-items: center; justify-content: center; gap: 12px;
+        }
+        .pakkhat-good {
+            background: rgba(46, 125, 50, 0.25); border-left: 8px solid #2e7d32;
+            color: #c8e6c9;
+        }
+        .pakkhat-bad {
+            background: rgba(198, 40, 40, 0.25); border-left: 8px solid #c62828;
+            color: #ffcdd2;
+        }
+        .name-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+            list-style: none; margin-top: 20px;
+        }
+        .name-item {
+            background: rgba(128, 78, 38, 0.2); backdrop-filter: blur(6px); padding: 16px 12px;
+            border-radius: 48px 8px 48px 8px; text-align: center;
+            border: 1px solid rgba(230, 180, 34, 0.6); color: #fff6e5; font-size: 1.1rem; font-weight: 600;
+            box-shadow: 0 6px 0 #3e2d1b, 0 10px 22px black; transition: 0.1s ease;
+        }
+        .name-item:hover {
+            background: rgba(230, 180, 34, 0.25); border-color: #ffd88a; transform: translateY(-2px);
+            box-shadow: 0 8px 0 #4f3820, 0 14px 26px black;
+        }
+        .pakkhat-warning {
+            background: rgba(139, 0, 0, 0.3);
+            border-left: 8px solid #b33a3a;
+            padding: 18px;
+            border-radius: 20px 8px 20px 8px;
+            margin: 20px 0;
+            color: #ffd9b3;
+            font-size: 1rem;
+            text-align: center;
+        }
+        .disclaimer {
+            margin-top: 20px; font-size: 0.9rem; color: #c0b28a; font-style: italic;
+            text-align: center; border-top: 1px dashed var(--sandalwood); padding-top: 18px;
+        }
+        .footer-note {
+            margin-top: 35px; color: #b69e78; font-size: 0.8rem;
+            display: flex; justify-content: space-between; align-items: center;
+            border-top: 1px dashed var(--sandalwood); padding-top: 22px; letter-spacing: 2px;
+        }
+        @media (max-width: 650px) {
+            .input-group, .gender-time-row { grid-template-columns: 1fr; gap: 12px; }
+            .container { padding: 30px 18px; }
+            h2 { font-size: 1.7rem; }
+            button { font-size: 1.4rem; }
+            .name-grid { grid-template-columns: 1fr; }
+            .birth-name { font-size: 1.8rem; }
+            .name-input-group { flex-direction: column; }
+            .check-btn { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2><i class="fas fa-crown"></i> ပက္ခတ်လွတ် အမည်ပေး <i class="fas fa-star"></i></h2>
+
+        <!-- ရက်/လ/နှစ် သုံးခန်း + ကျား/မ + အချိန် -->
+        <div class="input-group">
+            <div class="input-item">
+                <label><i class="fas fa-calendar-day"></i> ရက်</label>
+                <input type="number" id="birthDay" min="1" max="31" placeholder="၂၅" value="25">
+            </div>
+            <div class="input-item">
+                <label><i class="fas fa-calendar-month"></i> လ</label>
+                <input type="number" id="birthMonth" min="1" max="12" placeholder="၁" value="1">
+            </div>
+        </div>
+        
+        <div class="gender-time-row">
+            <div class="input-item">
+                <label><i class="fas fa-calendar-year"></i> ခရစ်နှစ်</label>
+                <input type="number" id="birthYear" placeholder="၁၉၆၃" value="1963">
+            </div>
+            <div class="input-item">
+                <label><i class="fas fa-clock"></i> မွေးချိန် (နာရီ)</label>
+                <select id="birthHour">
+                    <option value="0">၁၂ နံနက်</option>
+                    <option value="1">၁ နာရီ</option>
+                    <option value="2">၂ နာရီ</option>
+                    <option value="3">၃ နာရီ</option>
+                    <option value="4">၄ နာရီ</option>
+                    <option value="5">၅ နာရီ</option>
+                    <option value="6">၆ နာရီ</option>
+                    <option value="7">၇ နာရီ</option>
+                    <option value="8">၈ နာရီ</option>
+                    <option value="9">၉ နာရီ</option>
+                    <option value="10">၁၀ နာရီ</option>
+                    <option value="11">၁၁ နာရီ</option>
+                    <option value="12" selected>၁၂ နေ့လယ်</option>
+                    <option value="13">၁ နာရီ</option>
+                    <option value="14">၂ နာရီ</option>
+                    <option value="15">၃ နာရီ</option>
+                    <option value="16">၄ နာရီ</option>
+                    <option value="17">၅ နာရီ</option>
+                    <option value="18">၆ နာရီ</option>
+                    <option value="19">၇ နာရီ</option>
+                    <option value="20">၈ နာရီ</option>
+                    <option value="21">၉ နာရီ</option>
+                    <option value="22">၁၀ နာရီ</option>
+                    <option value="23">၁၁ နာရီ</option>
+                </select>
+            </div>
+            <div class="input-item">
+                <label><i class="fas fa-venus-mars"></i> ကျား/မ</label>
+                <select id="gender">
+                    <option value="M">ကျား</option>
+                    <option value="F">မ</option>
+                </select>
+            </div>
+        </div>
+
+        <button onclick="calculate()">
+            <i class="fas fa-calculator"></i> ပက္ခတ်လွတ် အမည်ရှာ <i class="fas fa-magic"></i>
+        </button>
+
+        <!-- ရလဒ်နေရာ -->
+        <div id="resultArea" style="display: none;"></div>
+
+        <div class="footer-note">
+            <span><i class="fas fa-dharmachakra"></i> ဆရာဇော် မဟာဘုတ်</span>
+            <span><i class="fas fa-gem"></i> ပက္ခတ်လွတ် အမည်ပေး</span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // ----------------------------------------------------------------
+            //  နေ့အလိုက် နံသင့်အက္ခရာများ
+            // ----------------------------------------------------------------
+            const dayNames = ["စနေ", "တနင်္ဂနွေ", "တနင်္လာ", "အင်္ဂါ", "ဗုဒ္ဓဟူး", "ကြာသပတေး", "သောကြာ", "ရာဟု"];
+            
+            const dayChars = {
+                0: { start: ["တ", "ထ", "ဒ", "ဓ", "န"], end: ["တ", "ထ", "ဒ", "ဓ", "န"] },
+                1: { start: ["အ", "ဥ", "ဧ", "သြ"], end: ["အ", "ဥ", "ဧ", "သြ"] },
+                2: { start: ["က", "ခ", "ဂ", "ဃ", "င"], end: ["က", "ခ", "ဂ", "ဃ", "င"] },
+                3: { start: ["စ", "ဆ", "ဇ", "စျ", "ည"], end: ["စ", "ဆ", "ဇ", "စျ", "ည"] },
+                4: { start: ["ယ", "ရ", "လ", "ဝ"], end: ["ယ", "ရ", "လ", "ဝ"] },
+                7: { start: ["ယ", "ရ", "လ", "ဝ"], end: ["ယ", "ရ", "လ", "ဝ"] },
+                5: { start: ["ပ", "ဖ", "ဗ", "ဘ", "မ"], end: ["ပ", "ဖ", "ဗ", "ဘ", "မ"] },
+                6: { start: ["သ", "ဟ"], end: ["သ", "ဟ"] }
+            };
+
+            // ----------------------------------------------------------------
+            //  ပက္ခတ်တား စည်းကမ်းများ (အကြွင်း ၀-၆ အလိုက်)
+            // ----------------------------------------------------------------
+            const pakkhatRules = {
+                0: [[6,1], [1,6], [2,5], [5,2], [3,4], [4,3], [0,0]],
+                1: [[2,0], [0,2], [3,6], [6,3], [4,5], [5,4], [1,1]],
+                2: [[1,3], [3,1], [4,0], [0,4], [5,6], [6,5], [2,2]],
+                3: [[2,4], [4,2], [5,1], [1,5], [6,0], [0,6], [3,3]],
+                4: [[3,5], [5,3], [2,6], [6,2], [0,1], [1,0], [4,4]],
+                5: [[4,6], [6,4], [0,3], [3,0], [1,2], [2,1], [5,5]],
+                6: [[5,0], [0,5], [1,4], [4,1], [2,3], [3,2], [6,6]]
+            };
+
+            // ----------------------------------------------------------------
+            //  လက်တွေ့သုံး အမည်များ (အကြွင်းအလိုက်)
+            // ----------------------------------------------------------------
+            const commonNamesByRemainder = {
+                0: ["အောင်အောင်", "မြင့်မြင့်", "ထက်ထက်", "နိုင်နိုင်", "သိန်းသိန်း", "အောင်မြင့်", "မြင့်အောင်", "ထက်နိုင်", "နိုင်ထက်", "သိန်းမြင့်"],
+                1: ["ဇော်အေး", "အေးဇော်", "စောမင်း", "မင်းစော", "သင်းလဲ့", "ဇော်အေးထိုက်", "စောမင်းထွတ်", "သင်းလဲ့ထိုက်", "ပပသဇင်", "ဆောင်းသခင်"],
+                2: ["ကျော်ဇော်", "ဇော်ကျော်", "စိုးစန်း", "စန်းစိုး", "အေးကြည်", "ကျော်ဇော်ထိုက်", "ဇော်ကျော်ထွတ်", "စိုးစန်းထက်", "စန်းစိုးမင်း", "အေးကြည်မောင်"],
+                3: ["လှဝင်း", "ဝင်းလှ", "မောင်မောင်", "မြင့်မောင်", "ဝေဝေ", "လှဝင်းထက်", "ဝင်းလှမင်း", "မောင်မောင်ထွတ်", "မြင့်မောင်ဇော်", "ဝေဝေအောင်"],
+                4: ["မင်းမြ", "မြမင်း", "သန်းသိန်း", "သိန်းသန်း", "တင်ထွန်း", "မင်းမြထွတ်", "မြမင်းထိုက်", "သန်းသိန်းထက်", "သိန်းသန်းမောင်", "တင်ထွန်းအောင်"],
+                5: ["တင်ထက်", "ထက်တင်", "ထွန်းထက်", "ထက်ထွန်း", "နိုင်စိုး", "တင်ထက်မောင်", "ထက်တင်ထွတ်", "ထွန်းထက်မင်း", "ထက်ထွန်းအောင်", "နိုင်စိုးဇော်"],
+                6: ["သော်သန်း", "သန်းသော်", "အေးအေး", "ကြည်ကြည်", "ဦးဦး", "သော်သန်းထွတ်", "သန်းသော်ထိုက်", "အေးအေးမောင်", "ကြည်ကြည်မင်း", "ဦးဦးအောင်"]
+            };
+
+            // ----------------------------------------------------------------
+            //  သင်္ကြန်ကျော်ရက် သတ်မှတ်ချက် (ဧပြီ ၁၇)
+            // ----------------------------------------------------------------
+            const THINGYAN_MONTH = 4;
+            const THINGYAN_DAY = 17;
+
+            function getMyanmarYearAndRemainder(gregorianYear, month, day) {
+                const birthDate = new Date(gregorianYear, month - 1, day);
+                const thingyanDate = new Date(gregorianYear, THINGYAN_MONTH - 1, THINGYAN_DAY);
+                let myanmarYear;
+                if (birthDate < thingyanDate) {
+                    myanmarYear = gregorianYear - 639;
+                } else {
+                    myanmarYear = gregorianYear - 638;
+                }
+                const remainder = ((myanmarYear % 7) + 7) % 7;
+                return { myanmarYear, remainder };
+            }
+
+            function getBirthDayIndex(jsDay, hour) {
+                if (jsDay === 3) {
+                    return hour >= 12 ? 7 : 4;
+                }
+                return (jsDay + 1) % 7;
+            }
+
+            function getDayFromChar(char) {
+                for (let day = 0; day <= 7; day++) {
+                    if (dayChars[day] && (dayChars[day].start.includes(char) || dayChars[day].end.includes(char))) {
+                        return day;
+                    }
+                }
+                return -1;
+            }
+
+            function isPakkhat(remainder, startDay, endDay) {
+                let ruleStartDay = (startDay === 7) ? 4 : startDay;
+                let ruleEndDay = (endDay === 7) ? 4 : endDay;
+                if (!pakkhatRules[remainder]) return false;
+                return pakkhatRules[remainder].some(pair => pair[0] === ruleStartDay && pair[1] === ruleEndDay);
+            }
+
+            // ----------------------------------------------------------------
+            //  အမည်စစ်ဆေးခြင်း - စည်းမျဉ်းအတိုင်းသာ ပြောမည်
+            // ----------------------------------------------------------------
+            window.checkName = function() {
+                const day = parseInt(document.getElementById('birthDay').value);
+                const month = parseInt(document.getElementById('birthMonth').value);
+                const year = parseInt(document.getElementById('birthYear').value);
+                const hour = parseInt(document.getElementById('birthHour').value);
+                const nameInput = document.getElementById('checkNameInput').value.trim();
+                
+                if (!day || !month || !year) {
+                    alert("ကျေးဇူးပြု၍ ရက်၊ လ၊ ခုနစ် အားလုံးကို ဦးစွာဖြည့်ပါ။");
+                    return;
+                }
+
+                if (!nameInput) {
+                    alert("ကျေးဇူးပြု၍ အမည်ကို ရိုက်ထည့်ပါ။");
+                    return;
+                }
+
+                const birthDate = new Date(year, month - 1, day);
+                if (isNaN(birthDate.getTime())) {
+                    alert("ရက်စွဲ မမှန်ကန်ပါ။");
+                    return;
+                }
+
+                const { remainder } = getMyanmarYearAndRemainder(year, month, day);
+                const jsDay = birthDate.getDay();
+                
+                const firstChar = nameInput.charAt(0);
+                const lastChar = nameInput.charAt(nameInput.length - 1);
+                
+                const startDay = getDayFromChar(firstChar);
+                const endDay = getDayFromChar(lastChar);
+                
+                let resultDiv = document.getElementById('nameCheckResult');
+                if (!resultDiv) {
+                    resultDiv = document.createElement('div');
+                    resultDiv.id = 'nameCheckResult';
+                    document.getElementById('nameCheckerSection').appendChild(resultDiv);
+                }
+
+                // စည်းမျဉ်းအတိုင်း ပက္ခတ်မိ/မမိကိုသာ ပြောရန်
+                const isPakkhatName = isPakkhat(remainder, startDay, endDay);
+                
+                if (isPakkhatName) {
+                    resultDiv.className = 'result-badge pakkhat-bad';
+                    resultDiv.innerHTML = `<i class="fas fa-times-circle"></i> "${nameInput}" သည် ပက္ခတ်မိနေပါသည်။`;
+                } else {
+                    resultDiv.className = 'result-badge pakkhat-good';
+                    resultDiv.innerHTML = `<i class="fas fa-check-circle"></i> "${nameInput}" သည် ပက္ခတ်မမိပါ။`;
+                }
+            };
+
+            window.calculate = function() {
+                const day = parseInt(document.getElementById('birthDay').value);
+                const month = parseInt(document.getElementById('birthMonth').value);
+                const year = parseInt(document.getElementById('birthYear').value);
+                const hour = parseInt(document.getElementById('birthHour').value);
+                const gender = document.getElementById('gender').value;
+
+                if (!day || !month || !year || isNaN(day) || isNaN(month) || isNaN(year)) {
+                    alert("ကျေးဇူးပြု၍ ရက်၊ လ၊ ခုနစ် အားလုံးကို မှန်ကန်စွာ ဖြည့်သွင်းပါ။");
+                    return;
+                }
+
+                const birthDate = new Date(year, month - 1, day);
+                if (isNaN(birthDate.getTime())) {
+                    alert("ရက်စွဲ မမှန်ကန်ပါ။");
+                    return;
+                }
+
+                const { myanmarYear, remainder } = getMyanmarYearAndRemainder(year, month, day);
+                const jsDay = birthDate.getDay();
+                const birthDayIndex = getBirthDayIndex(jsDay, hour);
+                const birthDayName = (birthDayIndex === 7) ? "ရာဟု" : dayNames[birthDayIndex];
+
+                const mahaboteDay = (birthDayIndex === 7) ? 4 : birthDayIndex;
+                const mahaboteTable = {
+                    0: {1: "ပုတိ", 2: "သိုက်", 3: "မရဏ", 4: "အဓိပတိ", 5: "ရာဇ", 6: "အထွန်း", 0: "ဘင်္ဂ"},
+                    1: {1: "ဘင်္ဂ", 2: "ပုတိ", 3: "သိုက်", 4: "မရဏ", 5: "အဓိပတိ", 6: "ရာဇ", 0: "အထွန်း"},
+                    2: {1: "အထွန်း", 2: "ဘင်္ဂ", 3: "ပုတိ", 4: "သိုက်", 5: "မရဏ", 6: "အဓိပတိ", 0: "ရာဇ"},
+                    3: {1: "ရာဇ", 2: "အထွန်း", 3: "ဘင်္ဂ", 4: "ပုတိ", 5: "သိုက်", 6: "မရဏ", 0: "အဓိပတိ"},
+                    4: {1: "အဓိပတိ", 2: "ရာဇ", 3: "အထွန်း", 4: "ဘင်္ဂ", 5: "ပုတိ", 6: "သိုက်", 0: "မရဏ"},
+                    5: {1: "မရဏ", 2: "အဓိပတိ", 3: "ရာဇ", 4: "အထွန်း", 5: "ဘင်္ဂ", 6: "ပုတိ", 0: "သိုက်"},
+                    6: {1: "သိုက်", 2: "မရဏ", 3: "အဓိပတိ", 4: "ရာဇ", 5: "အထွန်း", 6: "ဘင်္ဂ", 0: "ပုတိ"}
+                };
+                const birthName = mahaboteTable[remainder][mahaboteDay];
+
+                let validNames = commonNamesByRemainder[remainder] || [];
+                validNames = [...new Set(validNames)].slice(0, 10);
+
+                let resultDiv = document.getElementById('resultArea');
+                if (!resultDiv) {
+                    resultDiv = document.createElement('div');
+                    resultDiv.id = 'resultArea';
+                    document.querySelector('.container').insertBefore(resultDiv, document.querySelector('.footer-note'));
+                }
+                resultDiv.style.display = 'block';
+
+                let html = `
+                    <div class="result-card">
+                        <div class="birth-name">${birthName}ဖွား</div>
+                        <div class="detail-text">
+                            <span>${day}.${month}.${year} (CE)</span>
+                            <span><i class="fas fa-sun" style="color: #e6b422;"></i> ${birthDayName}နေ့ဖွား</span>
+                            <span style="width:100%; margin-top:8px;">
+                                မြန်မာသက္ကရာဇ် ${myanmarYear} (အကြွင်း ${remainder}) | ${gender === 'M' ? 'ကျား' : 'မ'}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div id="nameCheckerSection" class="name-checker">
+                        <h3 style="color: #ffd966; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-search"></i> အမည်စစ်ဆေးရန်
+                        </h3>
+                        <div class="name-input-group">
+                            <div class="name-input-field">
+                                <label style="margin-bottom: 8px;"><i class="fas fa-user"></i> အမည်</label>
+                                <input type="text" id="checkNameInput" placeholder="ဥပမာ - ဇော်အေး" value="ဇော်အေး" onkeyup="checkName()">
+                            </div>
+                            <button class="check-btn" onclick="checkName()">
+                                <i class="fas fa-check"></i> စစ်ဆေး
+                            </button>
+                        </div>
+                        <div id="nameCheckResult"></div>
+                    </div>
+                `;
+
+                if (validNames.length > 0) {
+                    html += `
+                        <div class="result-card" style="margin-top:25px;">
+                            <h3 style="color: #ffd966; margin-bottom: 15px; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-check-circle" style="color: #2e8b57;"></i> 
+                                အကြွင်း ${remainder} အတွက် ပက္ခတ်လွတ် အမည် (၁၀) ခု
+                            </h3>
+                            <ul class="name-grid">
+                    `;
+                    
+                    validNames.slice(0, 10).forEach(name => {
+                        html += `<li class="name-item">${name}</li>`;
+                    });
+                    
+                    html += `</ul>`;
+                    html += `
+                            <div class="pakkhat-warning">
+                                <i class="fas fa-exclamation-triangle" style="color: #ffaa33; margin-right: 10px;"></i>
+                                ပက္ခတ်လွတ်အမည်များကိုသာ ရွေးချယ်မှည့်ခေါ်ပါ။ ပက္ခတ်မိသောအမည်များသည် ကျန်းမာရေး၊ လူမှုရေး၊ စီးပွားရေး အခက်အခဲများနှင့် ဥပစ္ဆေဒကံတို့ကို ရင်ဆိုင်ရန် လွယ်ကူစေပါသည်။
+                            </div>
+                        </div>
+                    `;
+                }
+
+                html += `
+                    <div class="disclaimer">
+                        <i class="fas fa-info-circle"></i> မှတ်ချက်။ ။ ဤအမည်ပေးစနစ်သည် မြန်မာ့ရိုးရာ မဟာဘုတ်ဗေဒင်အစဉ်အလာအရ ဆရာဇော်၏ လေ့လာချက်များကို အခြေခံထားပါသည်။
+                    </div>
+                `;
+
+                resultDiv.innerHTML = html;
+
+                setTimeout(() => {
+                    if (document.getElementById('checkNameInput')) {
+                        window.checkName();
+                    }
+                }, 100);
+            };
+
+            window.onload = function() {
+                const d = document.getElementById('birthDay');
+                const m = document.getElementById('birthMonth');
+                const y = document.getElementById('birthYear');
+                if (d.value === '') d.value = 25;
+                if (m.value === '') m.value = 1;
+                if (y.value === '') y.value = 1963;
+                calculate();
+            };
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>မြန်မာ မဟာဘုတ်ဗေဒင်ပညာ</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold-bright: #FFD700;
+    --gold-light: #F5C842;
+    --gold-mid: #D4A017;
+    --gold-dark: #8B6914;
+    --gold-deep: #5C4500;
+    --smoke-light: #3a3a4a;
+    --smoke-mid: #252535;
+    --smoke-dark: #14141f;
+    --smoke-deep: #0a0a12;
+    --text-light: #f0e6c0;
+    --text-gold: #FFD700;
+    --ember: #FF8C00;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--smoke-deep);
+    color: var(--text-light);
+    font-family: 'Crimson Pro', 'Pyidaungsu', serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Atmospheric background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(212,160,23,0.12) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(100,80,20,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 30% at 80% 60%, rgba(180,120,10,0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Floating particles */
+  .particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: var(--gold-bright);
+    border-radius: 50%;
+    opacity: 0;
+    animation: float-particle linear infinite;
+  }
+
+  @keyframes float-particle {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.3; }
+    100% { transform: translateY(-10vh) translateX(30px); opacity: 0; }
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 2;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    padding: 50px 20px 40px;
+    position: relative;
+  }
+
+  .header::before, .header::after {
+    content: '✦';
+    position: absolute;
+    font-size: 20px;
+    color: var(--gold-mid);
+    top: 50%;
+    opacity: 0.5;
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+  .header::before { left: 10%; }
+  .header::after { right: 10%; }
+
+  .title-ornament {
+    font-size: 13px;
+    letter-spacing: 6px;
+    color: var(--gold-mid);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    opacity: 0.8;
+  }
+
+  .main-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(20px, 4vw, 36px);
+    font-weight: 900;
+    background: linear-gradient(135deg, #8B6914 0%, #D4A017 25%, #FFD700 50%, #F5C842 75%, #D4A017 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.3;
+    text-shadow: none;
+    filter: drop-shadow(0 0 20px rgba(212,160,23,0.4));
+    animation: shimmer 4s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% { filter: drop-shadow(0 0 20px rgba(212,160,23,0.4)); }
+    50% { filter: drop-shadow(0 0 35px rgba(255,215,0,0.6)); }
+  }
+
+  .subtitle {
+    margin-top: 10px;
+    font-size: 16px;
+    color: var(--gold-mid);
+    font-style: italic;
+    opacity: 0.7;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 24px 0;
+    opacity: 0.5;
+  }
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-dark), transparent);
+  }
+  .divider-diamond {
+    width: 8px; height: 8px;
+    background: var(--gold-mid);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* Card */
+  .card {
+    background: linear-gradient(145deg, rgba(30,28,50,0.95) 0%, rgba(20,18,35,0.98) 100%);
+    border: 1px solid rgba(212,160,23,0.25);
+    border-radius: 2px;
+    padding: 36px 32px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+      0 0 40px rgba(0,0,0,0.6),
+      inset 0 1px 0 rgba(212,160,23,0.1);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(to right, transparent, var(--gold-mid), var(--gold-bright), var(--gold-mid), transparent);
+  }
+
+  /* Corner ornaments */
+  .card::after {
+    content: '';
+    position: absolute;
+    top: 8px; right: 8px;
+    width: 20px; height: 20px;
+    border-top: 1px solid rgba(212,160,23,0.4);
+    border-right: 1px solid rgba(212,160,23,0.4);
+  }
+
+  .corner-bl {
+    position: absolute;
+    bottom: 8px; left: 8px;
+    width: 20px; height: 20px;
+    border-bottom: 1px solid rgba(212,160,23,0.4);
+    border-left: 1px solid rgba(212,160,23,0.4);
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold-mid);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, rgba(212,160,23,0.3), transparent);
+  }
+
+  /* Form */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 500px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .card { padding: 24px 18px; }
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    background: rgba(10,10,18,0.8);
+    border: 1px solid rgba(212,160,23,0.2);
+    border-radius: 2px;
+    padding: 12px 14px;
+    color: var(--text-light);
+    font-family: inherit;
+    font-size: 15px;
+    transition: all 0.3s;
+    outline: none;
+    -webkit-appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus {
+    border-color: rgba(212,160,23,0.6);
+    box-shadow: 0 0 0 2px rgba(212,160,23,0.08), 0 0 20px rgba(212,160,23,0.1);
+    background: rgba(15,13,30,0.9);
+  }
+
+  .form-group select option {
+    background: #14141f;
+    color: var(--text-light);
+  }
+
+  /* Days of week selector */
+  .days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 500px) {
+    .days-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  .day-btn {
+    background: rgba(10,10,18,0.8);
+    border: 1px solid rgba(212,160,23,0.15);
+    border-radius: 2px;
+    padding: 10px 4px;
+    color: rgba(240,230,192,0.6);
+    font-family: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .day-btn:hover {
+    border-color: rgba(212,160,23,0.4);
+    color: var(--gold-light);
+    background: rgba(212,160,23,0.05);
+  }
+
+  .day-btn.active {
+    background: linear-gradient(135deg, rgba(212,160,23,0.2), rgba(180,120,10,0.15));
+    border-color: var(--gold-mid);
+    color: var(--gold-bright);
+    box-shadow: 0 0 12px rgba(212,160,23,0.2), inset 0 1px 0 rgba(255,215,0,0.1);
+  }
+
+  .day-btn.active::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-bright), transparent);
+  }
+
+  /* Calculate button */
+  .calc-btn {
+    width: 100%;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #8B6914 0%, #D4A017 40%, #FFD700 60%, #D4A017 100%);
+    background-size: 200% 100%;
+    border: none;
+    border-radius: 2px;
+    color: var(--smoke-deep);
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.4s;
+    position: relative;
+    overflow: hidden;
+    animation: btn-shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes btn-shimmer {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .calc-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 30px rgba(212,160,23,0.4), 0 0 60px rgba(212,160,23,0.15);
+  }
+
+  .calc-btn:active { transform: translateY(0); }
+
+  .calc-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.1), transparent);
+  }
+
+  /* Result section */
+  .result-section {
+    display: none;
+    animation: reveal 0.6s ease-out forwards;
+  }
+
+  .result-section.visible { display: block; }
+
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, rgba(212,160,23,0.15), rgba(140,100,20,0.1));
+    border: 1px solid rgba(212,160,23,0.4);
+    padding: 8px 18px;
+    border-radius: 1px;
+    margin-bottom: 16px;
+  }
+
+  .result-badge-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--gold-mid);
+    text-transform: uppercase;
+  }
+
+  .result-type {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(22px, 5vw, 38px);
+    font-weight: 900;
+    background: linear-gradient(135deg, #FFD700, #FF8C00, #FFD700);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+    animation: type-glow 2s ease-in-out infinite;
+    line-height: 1.3;
+  }
+
+  @keyframes type-glow {
+    0%, 100% { filter: drop-shadow(0 0 10px rgba(255,140,0,0.5)); }
+    50% { filter: drop-shadow(0 0 25px rgba(255,215,0,0.8)); }
+  }
+
+  .result-calc-info {
+    font-size: 13px;
+    color: rgba(240,230,192,0.45);
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .horoscope-text {
+    font-size: 16px;
+    line-height: 1.95;
+    color: rgba(240,230,192,0.85);
+    font-weight: 300;
+  }
+
+  .horoscope-text p {
+    margin-bottom: 16px;
+    text-indent: 1.5em;
+    text-align: justify;
+  }
+
+  .horoscope-text p:first-child::first-letter {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 2.2em;
+    font-weight: 700;
+    color: var(--gold-bright);
+    float: left;
+    line-height: 0.8;
+    margin-right: 6px;
+    margin-top: 6px;
+    text-shadow: 0 0 20px rgba(255,215,0,0.5);
+  }
+
+  /* Remainder info box */
+  .info-box {
+    background: rgba(212,160,23,0.05);
+    border: 1px solid rgba(212,160,23,0.15);
+    border-left: 3px solid var(--gold-mid);
+    padding: 12px 16px;
+    margin-bottom: 24px;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .info-box-text {
+    font-size: 13px;
+    color: var(--gold-mid);
+    opacity: 0.8;
+  }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    padding: 30px 0;
+    opacity: 0.35;
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.2); }
+  }
+
+  /* Tooltip / help text */
+  .help-text {
+    font-size: 12px;
+    color: rgba(240,230,192,0.35);
+    margin-top: 6px;
+    font-style: italic;
+  }
+
+  .star-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 10px 0;
+    opacity: 0.4;
+    font-size: 11px;
+    color: var(--gold-mid);
+    letter-spacing: 4px;
+  }
+
+  /* Scroll bar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--smoke-deep); }
+  ::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- Particles -->
+<div class="particles" id="particles"></div>
+
+<div class="wrapper">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="title-ornament">✦ မြန်မာ ဗေဒင်ပညာ ✦</div>
+    <h1 class="main-title">မဟာဘုတ်ဗေဒင်ပညာ</h1>
+    <div class="subtitle">ဟောကိန်းများ</div>
+    <div class="divider">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line"></div>
+    </div>
+  </div>
+
+  <!-- Input Card -->
+  <div class="card">
+    <div class="corner-bl"></div>
+
+    <div class="section-label">မွေးနေ့ အချက်အလက်</div>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>မြန်မာ မွေးသက္ကရာဇ်</label>
+        <input type="number" id="myanmarYear" placeholder="ဥပမာ ၁၃၈၅" min="1" max="2000" />
+        <div class="help-text">မြန်မာ သက္ကရာဇ် ထည့်ပါ</div>
+      </div>
+      <div class="form-group">
+        <label>မွေးနေ့ (အင်္ဂလိပ်)</label>
+        <input type="date" id="birthDate" />
+        <div class="help-text">သင့်မွေးနေ့ ရွေးချယ်ပါ</div>
+      </div>
+    </div>
+
+    <div class="section-label" style="margin-top: 8px;">မွေးသောနေ့</div>
+    <div class="days-grid" id="daysGrid">
+      <button class="day-btn" data-day="0">တနင်္ဂနွေ</button>
+      <button class="day-btn" data-day="1">တနင်္လာ</button>
+      <button class="day-btn" data-day="2">အင်္ဂါ</button>
+      <button class="day-btn" data-day="3">ဗုဒ္ဓဟူး</button>
+      <button class="day-btn" data-day="4">ကြာသပတေး</button>
+      <button class="day-btn" data-day="5">သောကြာ</button>
+      <button class="day-btn" data-day="6">စနေ</button>
+    </div>
+
+    <button class="calc-btn" onclick="calculate()">ဟောကိန်း တွက်ချက်မည်</button>
+  </div>
+
+  <!-- Result Card -->
+  <div class="card result-section" id="resultSection">
+    <div class="corner-bl"></div>
+
+    <div class="section-label">ဟောကိန်း ရလဒ်</div>
+
+    <div id="calcInfo" class="info-box">
+      <div class="info-box-text" id="calcInfoText"></div>
+    </div>
+
+    <div class="result-badge">
+      <span class="result-badge-label">မိမိ၏ ဖွားမြင့် အမျိုးအစား</span>
+    </div>
+    <div class="result-type" id="resultType"></div>
+
+    <div class="divider" style="opacity: 0.3; margin: 20px 0;">
+      <div class="divider-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="horoscope-text" id="horoscopeText"></div>
+
+    <div class="star-row">✦ ✦ ✦ ✦ ✦</div>
+  </div>
+
+  <div class="footer">မြန်မာ မဟာဘုတ် ဗေဒင်ပညာ · ဟောကိန်းများ</div>
+
+</div>
+
+<script>
+// ==================== DATA ====================
+
+const BIRTH_TYPES = {
+  'ရာဇဖွား': {
+    label: 'ရာဇဖွား',
+    content: [
+      'စိတ်ထားကောင်းသည်။ စေတနာကောင်းသည်။ သနားငဲ့ညှာစိတ်ကြီးမားသည်။ သူများတွေကို အမြဲတွန်းတွန်းတိုက်တိုက်အားပေးတတ်သည်။ သူများတွေကိုလဲ အားရှိစေမည့်စကားတွေနဲ့အမြဲအားပေးတတ်သည်။ ပင်ကိုယ်သဘာဝအရ ရိုးသားသည်၊တည်ကြည်သည်။ သို့သော်ပျင်းရိတတ်သည်။ လုပ်မည်ဟု ဆုံးဖြတ်ထားပြီး အချိန်ဆွဲနေတတ်သည်။ တော်တော်နဲ့ မစဖြစ်ပေ။ လုပ်ပြီဆိုရင်လဲ နေ့မအိပ် ညမအိပ်လုပ်နိုင်တဲ့သူပါပဲ။ အလွန်ပင်ပန်းခံနိုင်သည်။ ထိုသို့အပင်ပန်းခံသည့်အလုပ်တွေကလဲ မိမိစိတ်ပျော်မဲ့အလုပ်တွေသာရွေးလုပ်တာပါ။ စိတ်ချမ်းသာမှုကို အလွန်မြတ်နိုးအလေးထားသည်။ စထားပြီး အဆုံးမသတ်ဖြစ်တဲ့အလုပ်တွေလဲ မိမိဆီမှာ အများကြီးပင်။ မိမိသည် စိတ်ညစ်တာ စိတ်ရှုပ်တာမခံနိုင်ပါ။',
+      'မိမိသည်အားနာတတ်သည်။ အားနာလွန်းတာက မိမိအတွက်မကောင်းပါ။ မိမိသည် အားနည်းချက်များစွာရှိနေတတ်သည်။ ပေါ့ဆပြီး ပြီးစလွယ်လုပ်မည်၊ တစ်ခုခုလုပ်နေရင်း နောက်အသစ်တစ်ခုကိုစိတ်ပါသွားတတ်သည်။ စိတ်မငြိမ်။ အယူသည်းသည်။ ဇီဇာကြောင်တတ်သည်။ အငြင်းအခုန်သန်သည်။ မိမိသည် သူများတွေအတွက် အလွန်လွယ်ကူသောအလုပ်တွေကမိမိအတွက်ခက်ခဲနေတတ်သလို သူများတွေ မလုပ်နိုင်သော လက်လျှော့ထားသောအလုပ်တွေကိုလဲမိမိကအောင်မြင်အောင်လုပ်နိုင်သည်။',
+      'ဆင်းရဲတဲ့မိဘက ပေါက်ဖွားပါစေ လူနေခြုံကြား စိတ်နေဘုံဖျား စိတ်မျိုးရှိသည်။ မတရားမှုများကိုလက်မခံတတ်ပေ။ မိမိဇာတာဟာ ကံအလွန်ကောင်းသည် မဟုတ်သော်လဲ ရည်မှန်းချက်ထားပြီးကြိုးစားတဲ့အတွက် အောင်မြင်လိမ့်မည်။ မိမိသည် သမိုင်းကိုစိတ်ဝင်စားသည်။ ဂမ္ဘီရပစ္စည်းတွေ စိတ်ဝင်စားသည်။ ရှေးရိုးဆန်သည်။ ရိုးရာဓလေ့ထုံးစံကို လိုက်နာကျင့်သုံးသည်။',
+      'မိမိသတိထားရမည်က အိမ်ထောင်ရေးပါ။ သနားလို့အားနာလို့ မယူမိစေနဲ့။ လွယ်လွယ်ဆုံးဖြတ်ပြီး အိမ်ထောင်မပြုသင့်ပေ။ မိမိချစ်မြတ်နိုးရင်တောင် သူ့အကြောင်းသေချာလေ့လာပြီးမှယူသင့်သည်။ မိဘလူကြီးတွေကပါ သဘောတူသည့် အိမ်ထောင်ဘက်ဆို အလွန်ကောင်းသည်။ မိမိသည် ဒုက္ခကိုပဲဖြစ်ဖြစ် သုခကိုပဲဖြစ်ဖြစ် မည်သူ့ကိုမှထုတ်ဖော်မပြောတတ်ပါ။ မိန်းမတွေနဲ့ ပက်သက်ပြီးအကူအညီတွေရနိုင်သည်၊ စပ်တူရှယ်ယာ လွန်စွာအကျိုးပေးသည်။'
+    ]
+  },
+  'အဓိပတိဖွား': {
+    label: 'အဓိပတိဖွား',
+    content: [
+      'အဓိပတိဆိုတဲ့အတိုင်းပဲ သူ့တို့တွေဟာ ခေါင်းဆောင်လုပ်လိုကြတယ်။ သြဇာပေးလိုကြတယ်။ အကြံပေးချင်ကြတယ်။ သူများနောက်လိုက်မလုပ်လို။ မိမိသာ ဘာအရာကိုမဆို စိတ်ပါလက်ပါ လုပ်မယ်ဆို ထိပ်ဆုံးရောက်နိုင်တဲ့ သူတွေပါ။ လက်တွေ့မှာတော့ စိတ်ကူးများနေတတ်တယ်၊ စီမံကိန်းတွေချ၊ plan တွေချပြီး လက်တွေ မလုပ်ဖြစ်တတ်ပါ။',
+      'မိမိ ဉာဏ်ရည်ထက်မြက်သည်။ အတွေးအခေါ်ကောင်းသည်။ သင်ပြရလွယ်သည်။ သူများတစ်နှစ်လောက်သင်ရတဲ့ပညာကို မိမိက တစ်လလောက်သင်တာနဲ့ တတ်မြောက်သည်။ ထီထွင်ဖန်တီးလိုစိတ် ပြင်းထန်သည်။ မိမိက ကာယအားမကိုးချင်၊ ဉာဏ်သာ စိုက်ထုတ်လုပ်ချင်သည်။ အဓိပတိဖွားတွေဟာ စကားပြောကောင်းကြသည်၊ ကိုယ့်ဘက်ပါအောင် စည်းရုံးတတ်သည်။ အနုပညာ လက်မှုပညာတွေနဲ့ အောင်မြင်တတ်သည်။',
+      'အဓိပတိဖွားတွေကငွေနဲ့ဝေးတဲ့ဇာတာပါတယ်။ လိုက်လေဝေးလေဖြစ်နေတတ်တယ်။ မိမိရဲ့ ပြင်ရမဲ့အချက်တွေထဲမှာ သနားတတ်တာနဲ့ အားနာတတ်တာပါတယ်။ သနားလို့ ငွေချေးရင် ဆုံးမှာပဲ။ ငွေအချေးအဌားကြောင့် ဘဝမှာ ခဏခဏစိတ်ဆင်းရဲရမည်။',
+      'မိမိကံဇာတာ အောက်လက်ငယ်သားတော်လှန်မဲ့ ဇာတာပါ။ မိမိစေတနာကိုနားမလည်ဘူး၊ မိမိကိုပမာမခန့်လုပ်တတ်တယ်။ မိမိဟာ အေးအေးချမ်းချမ်းနေတတ်ကြတယ်။ မိမိကလူမှုရေး နိုင်ငံရေးစိတ်ဝင်စားမည်။ ဒါကြောင့်ပဲ ရပ်ကွက်ကောင်းစားရေးက စပြီး လုပ်နေမိတတ်သည်။ မိမိဘဝမှာ အောင်မြင်လိုရင် ကြိုးစားပါ။ ဇွဲရှိပါ။'
+    ]
+  },
+  'ပုတိဖွား': {
+    label: 'ပုတိဖွား',
+    content: [
+      'အရာရာတိုင်းကို လက်တွေ့မှ ယုံကြည်တတ်ကြသည်။ ယထာဘူတကျမှ လက်ခံတတ်သည်။ သူများက မြှောက်ပြောတိုင်းလဲ ဘဝင်မမြင့်တတ်သလို ခြောက်ပြောတိုင်းလဲ မကြောက်တတ်ပေ။ စည်းနဲ့ကမ်းနဲ့နေတတ်သည်။ မည်သည့်အလုပ်ကိုမဆို လေးလေးစားစားလုပ်တတ်သည်။ လူအများ၏ အထင်ကြီးခြင်း လေးစားခြင်းခံရမည်။ မိမိအောင်မြင်ဖို့ ပတ်ဝန်းကျင်ကောင်း အသိုင်းအဝိုင်းကောင်းမှရသည်။',
+      'ဘဝတစ်လျှောက်လုံး ရုန်းကန်လှုပ်ရှားနေရတတ်သည်။ ဒုက္ခတွေကြားကသီသီလေးလွတ်မြောက်တတ်သည်။ အမြဲတမ်းအလကားမနေတတ်။ တစ်ခုခုလုပ်နေရမှကျေနပ်ကြသည်။ ဒေါသကြီးတာ ဒေါသထွက်လွယ်တာကို ရှောင်သင့်တယ်၊ အောင်မြင်မှုအတွက်အတားအဆီးဖြစ်နိုင်လို့ပါပဲ။',
+      'ပုတိဖွားတွေဟာ ငယ်ငယ်ကဖတ်ဖူးတဲ့ ကျေးညီနောင်ပုံပြင်လိုပါပဲ။ သူတော်ကောင်းနဲ့နီးရင် သူတော်ကောင်းဖြစ်သွားတတ်သလို သူယုတ်မာနဲ့နီးရင် သူယုတ်မာဖြစ်သွားတတ်ပါတယ်။ မိမိသည်ငွေနှင့်နီးတဲ့ ဇာတာပါပဲ။ မကြာခဏငွေရတတ်သည်။',
+      'ဘဝမှာ ဒုတိယအရွယ်ကအလွန်ကောင်းမည်။ အောင်မြင်မည်။ ကျော်ကြားမည်။ လူအထင်ကြီးခြင်းခံရမည်။ မိမိဘဝဟာ မကြာခဏ အပြောင်းအလဲကြုံရတတ်သည်။ ပုတိဖွားတွေဟာ မူရင်းစိတ်ထားဖြူစင်ပေမဲ့ ပတ်ဝန်းကျင်ကြောင့် အရောင်ပြောင်းသွားတတ်သည်။ အိမ်ထောင်ဘက်ကောင်းရတတ်သည်။'
+    ]
+  },
+  'သိုက်ဖွား': {
+    label: 'သိုက်ဖွား',
+    content: [
+      'စိတ်ကူးတွေနဲ့ ဖန်တီးလို့မရ၊ အမြဲတမ်းလက်တွေ့ကျကျပဲ အဆင်ပြေမည်။ ဘဝကိုလက်တွေ့ကျကျ အကောင်အထည်ဖော်နိုင်မှရမည်။ သူများတွေ တစ်နှစ်ထဲကြိုးစားပြီးအောင်မြင်တဲ့အလုပ်ကို ကိုယ်က သုံးနှစ်လောက်ကြိုးစားရမည်။ မိမိကစည်းကမ်းရှိသည်။ ငွေကိုစနစ်တကျသုံးတတ်သော်လည်း မိသားစုကြောင့် ကျန်းမာရေးကြောင့် ငွေသုံးရတတ်သည်။',
+      'မိမိကိုယ်တိုင်ကလဲ အလုပ်မရှိရင်မနေတတ်။ တစ်ခုခုအမြဲလုပ်နေတတ်သည်။ လုပ်သလောက် အလုပ်အကျိုးမခံစားရတတ်ပေ။ နှစ်ပေါင်းများစွာလုပ်ပြီး ရာထူးမတိုးတာ လစာမတိုးတာမျိုးကြုံရတတ်တယ်။ တာဝန်ကျေပွန်အောင်လုပ်ပေးပေမဲ့ နောက်ကွယ်မှာ အပြစ်ပြောခြင်းခံရမည်။',
+      'မိမိကစိတ်ကောင်းရှိသည်။ သည်းခံစိတ်ရှိသည်။ လူအများကိုလဲ ခင်တွယ်စိတ်ရှိတယ်။ မိမိကအပေါင်းအသင်းများသည်၊ ဒါပေမဲ့ ရေရှည်လက်မတွဲတတ်။ မိမိသည် လူအပင်ပန်းခံနိုင်ပေမဲ့ စိတ်အပင်ပန်းမခံနိုင်ကြပါ။ မိမိကိုယ်ကို အားမလိုအားမရဖြစ်နေတတ်သည်။',
+      'နှုတ်မှုရေးရာ၊ အနုပညာ အလုပ်တွေနဲ့ အောင်မြင်တတ်သည်။ မိမိသည် စိတ်ကူးအလွန်ယဉ်သည်။ စိတ်ကူးနဲ့ လေထဲတိုက်အိမ်ဆောက်နေတတ်သည်။ မိမိကထိုသို့ စိတ်ကူးနဲ့မလုပ်ရပါ။ လက်တွေ့လုပ်ပါ။ လက်တွေ့ဘဝကနေ အောင်မြင်မှုရှာပါ။'
+    ]
+  },
+  'အထွန်းဖွား': {
+    label: 'အထွန်းဖွား',
+    content: [
+      'ဖွားဇာတာတွေထဲမှာ အထွန်းဖွားတွေက အလွန်ပဲတည်ကြည်တဲ့သူတွေပါ။ ကိုယ်ကျင့်သိက္ခာကျစေမဲ့ ကိစ္စ၊ လူများ လက်ညှိုးထိုးမဲ့ကိစ္စမျိုး တတ်နိုင်သ၍ ရှောင်ကြသူတွေပါပဲ။ မိမိကိုကြည့်ရုံနှင့် ပျော်နေလား စိတ်ဆင်းရဲနေလား မခန့်မှန်းနိုင်ကြပါ။',
+      'အလွန်ပဲ စေ့စပ်သေချာတဲ့သူတွေပါ။ စနစ်ကောင်းတယ်။ အလုပ်ကိုတန်ဖိုးထားမြတ်နိုးတယ်။ မည်သည့်အလုပ်ကိုမဆို လွယ်လွယ်နဲ့ လက်မလျော့တတ်ဘဲ ဖြစ်မြောက်အောင်လုပ်တတ်သူပါ။ အလုပ်ကံကောင်းတတ်ကြတယ်။ မည်သည်ပညာရပ်ကိုမဆို သိလွယ်တတ်လွယ်သူတွေပါ။',
+      'သူများ အကျိုးစီးပွားကိုတောင်မှ အကူအညီတောင်းရင် မငြင်းတတ်သူပါ။ စိတ်ကောင်း စေတနာကောင်းသည်၊ ရိုးသားတယ်။ ပွင့်ပွင့်လင်းလင်းပြောတတ်ကြတယ်။ ရန်ညှိုးမထားတတ်ဘူး။',
+      'မိမိကအေးဆေးတည်ငြိမ်စွာ နေတတ်တဲ့ အတွက် လူအများက ဘဝင်မြင့်တယ်၊ မာနကြီးတယ်လို့ ထင်တတ်ကြပါတယ်။ ဘာလုပ်လုပ် ဂရုတစိုက်ရှိတယ်။ တာဝန်ကျေပွန်ရင်ကျေနပ်နေတတ်သူပါ။ မည်သည့်အလုပ်ကိုမဆို ရေရှည်ဇောက်ချပြီးလုပ်ပါကထွန်းပေါက်ပါလိမ့်မယ်။'
+    ]
+  },
+  'မရဏဖွား': {
+    label: 'မရဏဖွား',
+    content: [
+      'မရဏဖွားသည် ဘဝတစ်လျှောက်လုံး အဖောက်ပြန်ဆန်ခြင်းများ ကြုံတွေ့ရတတ်သည်။ မမျှော်လင့်သောအပြောင်းအလဲများ မကြာခဏဖြစ်ပေါ်တတ်သည်။ ဒါပေမဲ့ ဒုက္ခကြားမှ ရုန်းထွက်နိုင်ခြင်းသည် မရဏဖွားတို့၏ အားသာချက်ပါ။',
+      'မိမိသည် သူများမမြင်နိုင်သော ဆုံးဖြတ်ချက်ကောင်းများ ချနိုင်တတ်သည်။ ပတ်ဝန်းကျင်ကို ထိုးထွင်းသိမြင်နိုင်ခြင်းသည် မရဏဖွားတို့၏ ထူးချွန်ချက်ပါ။ ကြိုးစားမှုနဲ့ ဇွဲနဲ့ ခက်ခဲသောဘဝကို ဖြတ်ကျော်နိုင်ပါသည်။',
+      'ငွေကြေးနဲ့ ပတ်သက်၍ သတိထားပါ။ ဆုံးရှုံးမှုများ ကြုံနိုင်သည်။ ရင်းနှီးမြှုပ်နှံမှုများတွင် ဂရုစိုက်ပါ။ မိတ်ဆွေသူငယ်ချင်းများနဲ့ ငွေချေးခြင်းကို ရှောင်ကြဉ်ပါ။',
+      'မိမိသည် ဘာသာတရားနဲ့ နီးကပ်မှုသည် ဘဝအတွက် အကျိုးပြုပါသည်။ ကောင်းမှုကုသိုလ်တွေ ပြုလုပ်ပါ။ ဆုတောင်းပန်တောင်းများသည် မရဏဖွားတို့ ဘဝကို ချောမွေ့စေနိုင်ပါသည်။'
+    ]
+  },
+  'ဘင်္ဂဖွား': {
+    label: 'ဘင်္ဂဖွား',
+    content: [
+      'ဘင်္ဂဖွားတို့သည် ဘဝ၏ အကြောင်းအရာများကို နက်နဲစွာ ဆင်ခြင်တွေးတောတတ်ကြသည်။ ဒဿနိကဗေဒကို ချစ်မြတ်နိုးတတ်ကြသည်။ ဆန်းစစ်ဆင်ခြင်တတ်ခြင်းသည် ဘင်္ဂဖွားတို့၏ ထူးချွန်ချက်ပါ။',
+      'မိမိသည် တည်ငြိမ်ပြီး ဉာဏ်ပညာရင့်ကျက်တတ်သည်။ ပတ်ဝန်းကျင်ကို ကျိုးကြောင်းဆင်ခြင်တတ်ပြီး ပြဿနာများကို ဉာဏ်ဖြင့်ဖြေရှင်းတတ်သည်။ မိမိ၏ ဉာဏ်ပညာသည် သူများအတွက် အကျိုးဖြစ်ထွန်းအောင် သုံးစွဲပါ။',
+      'မိမိသည် ငွေကြေးနဲ့ ပတ်သက်၍ ဂရုစိုက်တတ်သည်။ ဒါပေမဲ့ ငွေစုဆောင်းရေးတွင် ဆုံးဖြတ်ချက်ကောင်းကောင်းချနိုင်မှ ကောင်းမည်။ ရင်းနှီးမြှုပ်နှံမှုများ မပြုမီ သေချာတိုင်ပင်ဆွေးနွေးပါ။',
+      'ဘင်္ဂဖွားတို့၏ ခါးသီးသောအတွေ့အကြုံများမှ ဘဝသင်ခန်းစာများ ရယူနိုင်သည်။ ဘာသာတရားနဲ့ တရားအားထုတ်ခြင်းသည် မိမိ၏ ဘဝကို ကောင်းမွန်စေမည်။ စိတ်ငြိမ်ဝပ်မှု ရှာဖွေပါ။'
+    ]
+  }
+};
+
+// Lookup table: remainder (0-6) x day (0=Sun, 1=Mon, ..., 6=Sat) => birth type
+const LOOKUP = [
+  // rem=0: Sun,Mon,Tue,Wed,Thu,Fri,Sat
+  ['ပုတိဖွား','သိုက်ဖွား','မရဏဖွား','အဓိပတိဖွား','ရာဇဖွား','အထွန်းဖွား','ဘင်္ဂဖွား'],
+  // rem=1
+  ['ဘင်္ဂဖွား','ပုတိဖွား','သိုက်ဖွား','မရဏဖွား','အဓိပတိဖွား','ရာဇဖွား','အထွန်းဖွား'],
+  // rem=2
+  ['အထွန်းဖွား','ဘင်္ဂဖွား','ပုတိဖွား','သိုက်ဖွား','မရဏဖွား','အဓိပတိဖွား','ရာဇဖွား'],
+  // rem=3
+  ['ရာဇဖွား','အထွန်းဖွား','ဘင်္ဂဖွား','ပုတိဖွား','သိုက်ဖွား','မရဏဖွား','အဓိပတိဖွား'],
+  // rem=4
+  ['အဓိပတိဖွား','ရာဇဖွား','အထွန်းဖွား','ဘင်္ဂဖွား','ပုတိဖွား','သိုက်ဖွား','မရဏဖွား'],
+  // rem=5
+  ['မရဏဖွား','အဓိပတိဖွား','ရာဇဖွား','အထွန်းဖွား','ဘင်္ဂဖွား','ပုတိဖွား','သိုက်ဖွား'],
+  // rem=6
+  ['သိုက်ဖွား','မရဏဖွား','အဓိပတိဖွား','ရာဇဖွား','အထွန်းဖွား','ဘင်္ဂဖွား','ပုတိဖွား'],
+];
+
+const DAY_NAMES = ['တနင်္ဂနွေ','တနင်္လာ','အင်္ဂါ','ဗုဒ္ဓဟူး','ကြာသပတေး','သောကြာ','စနေ'];
+
+let selectedDay = -1;
+
+// ==================== PARTICLES ====================
+function createParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 25; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDuration = (8 + Math.random() * 15) + 's';
+    p.style.animationDelay = (Math.random() * 15) + 's';
+    p.style.width = p.style.height = (1 + Math.random() * 2) + 'px';
+    p.style.opacity = Math.random() * 0.5;
+    container.appendChild(p);
+  }
+}
+createParticles();
+
+// ==================== DAY SELECTION ====================
+document.querySelectorAll('.day-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedDay = parseInt(btn.dataset.day);
+  });
+});
+
+// Auto-detect day from date picker
+document.getElementById('birthDate').addEventListener('change', function() {
+  const date = new Date(this.value);
+  if (!isNaN(date)) {
+    const dayOfWeek = date.getDay(); // 0=Sun
+    document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+    const btn = document.querySelector(`.day-btn[data-day="${dayOfWeek}"]`);
+    if (btn) { btn.classList.add('active'); selectedDay = dayOfWeek; }
+  }
+});
+
+// ==================== CALCULATE ====================
+function calculate() {
+  const yearInput = document.getElementById('myanmarYear').value.trim();
+  const dateInput = document.getElementById('birthDate').value;
+
+  // Determine year
+  let myanmarYear = null;
+  if (yearInput) {
+    // Convert Myanmar numerals if needed
+    const converted = yearInput.replace(/[၀-၉]/g, d => '၀၁၂၃၄၅၆၇၈၉'.indexOf(d));
+    myanmarYear = parseInt(converted);
+  } else if (dateInput) {
+    // Rough Myanmar year: English year - 638
+    const engYear = new Date(dateInput).getFullYear();
+    myanmarYear = engYear - 638;
+  }
+
+  if (!myanmarYear || myanmarYear < 1) {
+    showError('မြန်မာသက္ကရာဇ် (သို့) မွေးနေ့ ထည့်ပေးပါ။');
+    return;
+  }
+
+  // Determine day of week
+  let dayOfWeek = selectedDay;
+  if (dayOfWeek === -1 && dateInput) {
+    dayOfWeek = new Date(dateInput).getDay();
+  }
+  if (dayOfWeek === -1) {
+    showError('မွေးသောနေ့ ရွေးချယ်ပေးပါ။');
+    return;
+  }
+
+  const remainder = myanmarYear % 7;
+  const birthType = LOOKUP[remainder][dayOfWeek];
+  const data = BIRTH_TYPES[birthType];
+
+  showResult(myanmarYear, remainder, dayOfWeek, birthType, data);
+}
+
+function showError(msg) {
+  const section = document.getElementById('resultSection');
+  section.classList.remove('visible');
+  setTimeout(() => {
+    document.getElementById('resultType').textContent = '⚠ ' + msg;
+    document.getElementById('calcInfoText').textContent = 'ကျေးဇူးပြု၍ ပြန်လည်ကြိုးစားပါ';
+    document.getElementById('horoscopeText').innerHTML = '';
+    section.classList.add('visible');
+  }, 50);
+}
+
+function showResult(year, rem, dayIdx, birthType, data) {
+  const section = document.getElementById('resultSection');
+  section.classList.remove('visible');
+
+  document.getElementById('calcInfoText').textContent =
+    `မြန်မာသက္ကရာဇ် ${year} ÷ ၇ = ကြွင်း ${rem} · မွေးနေ့: ${DAY_NAMES[dayIdx]}`;
+
+  document.getElementById('resultType').textContent = data.label;
+
+  const textDiv = document.getElementById('horoscopeText');
+  textDiv.innerHTML = data.content.map(p => `<p>${p}</p>`).join('');
+
+  setTimeout(() => { section.classList.add('visible'); }, 100);
+  setTimeout(() => { section.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 300);
+}
+</script>
+  <div style="text-align: center; margin: 20px 0;">
+    <button onclick="window.location.href='index.html'" style="padding: 12px 25px; background: #444; color: #d4af37; border: 2px solid #d4af37; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem; box-shadow: 0 4px 8px rgba(0,0,0,0.3);">
+        🏠 မူရင်းစာမျက်နှာသို့ ပြန်ရန်
+  </button>
+</body>
+</html>

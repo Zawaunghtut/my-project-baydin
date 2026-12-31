@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8">
+    <title>အဌောတ္တရီဒသာ</title>
+    <style>
+        body { font-family: sans-serif; padding: 10px; background-color: #f0f2f5; font-size: 13px; }
+        .container { max-width: 1550px; margin: auto; background: white; padding: 15px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .input-section { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 15px; align-items: center; background: #eef2f7; padding: 12px; border-radius: 8px; }
+        .row { display: flex; gap: 5px; align-items: center; }
+        input, select { padding: 4px; border: 1px solid #ccc; border-radius: 4px; text-align: center; }
+        .box-dd, .box-mm { width: 40px; } .box-yyyy { width: 55px; } .box-time-text { width: 45px; }
+        
+        .main-layout { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+        .table-area { background: white; border-radius: 5px; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; background: white; font-size: 0.81em; min-width: 380px; }
+        th, td { border: 1px solid #bbb; padding: 5px 2px; text-align: center; white-space: nowrap; }
+        th { background-color: #34495e; color: white; }
+        .col-gyo { width: 35px; font-weight: bold; }
+        .current-dasa { background-color: #c8e6c9 !important; border: 2px solid #4caf50; font-weight: bold; }
+        .selected-row { background-color: #fff9c4 !important; }
+        
+        hr.thick-line { border: 0; height: 6px; background: #34495e; margin: 25px 0; }
+        h4 { margin: 8px 0; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 3px; font-size: 0.85em; }
+        .btn-gyo { width: 100%; cursor: pointer; background: #ebf5fb; border: 1px solid #3498db; font-weight: bold; border-radius: 3px; padding: 3px 0; }
+        .btn-gyo:hover { background: #3498db; color: white; }
+        .info-text { font-weight: bold; color: #1a73e8; }
+
+        /* Tine Styles */
+        .tine-container { display: flex; justify-content: space-around; gap: 20px; margin-top: 15px; }
+        .tine-box { flex: 1; border: 1px solid #ddd; padding: 10px; border-radius: 8px; background: #fdfdfd; }
+        .tine-flex { display: flex; justify-content: center; gap: 5px; }
+        .tine-col { display: flex; flex-direction: column; width: 60px; text-align: center; }
+        .tine-head { font-size: 11px; font-weight: bold; color: #555; background: #eee; padding: 2px 0; }
+        .tine-cell { border: 1px solid #ccc; height: 30px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; background: white; }
+        .bar { height: 4px; background: #34495e; border: none; }
+        .mway-highlight { color: red; background: #ffebee; }
+        .btn-group { display: flex; gap: 2px; margin-bottom: 10px; }
+        .btn-select { flex: 1; padding: 8px 0; cursor: pointer; font-weight: bold; border: 1px solid #3498db; background: #fff; }
+        .btn-select.active { background: #3498db; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container">     
+<a href="page2.html" style="padding: 10px; background: blue; color: white; text-decoration: none;">ဆန်းဗေဒင်</a>
+<a href="index.html" style="padding: 10px; background: blue; color: white; text-decoration: none;">မဟာဘုတ်</a>
+<a href="page3.html" style="padding: 10px; background: blue; color: white; text-decoration: none;">အင်္ဂဝိဇ္ဇာ</a>
+<a href="page4.html" style="padding: 10px; background: blue; color: white; text-decoration: none;">မဟာကာလ </a>
+</div>
+
+<div class="container">
+    <h3 style="text-align:center; margin:0 0 10px 0;">"အဌောတ္တရီဒသာ" ဂြိုဟ်စားဒသာ(၆ဆင့်) နှင့် သက်‌ရောက်ဒသာ(၃ဆင့်)</h3>
+    
+    <div class="input-section">
+        <div class="row">အမည်: <input type="text" id="name" oninput="updateAll()"></div>
+        <div class="row">မွေးနေ့: 
+            <input type="number" id="dd" class="box-dd" oninput="updateAll()">
+            <input type="number" id="mm" class="box-mm" oninput="updateAll()">
+            <input type="number" id="yyyy" class="box-yyyy" oninput="updateAll()">
+            ချိန်: <input type="number" id="b_hh" class="box-time-text" value="00" oninput="updateAll()">:
+            <input type="number" id="b_min" class="box-time-text" value="00" oninput="updateAll()">
+            <span id="dayDisplay" class="info-text"></span>
+        </div>
+        <div class="row" id="rahuRow" style="display:none;">
+            ဗုဒ္ဓဟူး: <select id="isRahu" onchange="updateAll()"><option value="4">နံနက်</option><option value="8">ညနေ</option></select>
+        </div>
+        <div class="row"> တွက်သည့်ရက် -: 
+            <input type="number" id="c_dd" class="box-dd" oninput="updateAll()">
+            <input type="number" id="c_mm" class="box-mm" oninput="updateAll()">
+            <input type="number" id="c_yyyy" class="box-yyyy" oninput="updateAll()">
+            <span id="ageDisplay" class="info-text" style="color:#e74c3c;"></span>
+        </div>
+        <div class="row">၁နှစ်သက်ရောက်ရွေးပါ- 
+            <select id="thetYauk" onchange="updateAll()">
+                <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                <option value="4">4</option><option value="0">0</option><option value="5">5</option>
+                <option value="8">8</option><option value="6">6</option>
+            </select>
+        </div>
+    </div>
+
+    <div id="resultArea" style="display:none;">
+        <h3 style="border-bottom: 2px solid #e74c3c; color: #e74c3c;text-align:center;">ဂြိုဟ်စားဒဿာ ၆ ဆင့် တွက်စက်</h3>
+        <div class="main-layout">
+            <div class="table-area"><h4>ထူလ</h4><table><thead><tr><th class="col-gyo">ဂြိုဟ်</th><th>စရက်/အချိန်</th><th>ဆုံးရက်/အချိန်</th></tr></thead><tbody id="thulaBody"></tbody></table></div>
+            <div class="table-area"><h4 id="headAntara">အန္တရ</h4><table><thead><tr><th class="col-gyo">ဂြိုဟ်</th><th>စရက်/အချိန်</th><th>ဆုံးရက်/အချိန်</th></tr></thead><tbody id="thulaAntaraBody"></tbody></table></div>
+            <div class="table-area"><h4 id="headPratyantara">ပြတျန္တရ</h4><table><thead><tr><th class="col-gyo">ဂြိုဟ်</th><th>စရက်/အချိန်</th><th>ဆုံးရက်/အချိန်</th></tr></thead><tbody id="thulaPratyantaraBody"></tbody></table></div>
+        </div>
+        <div class="main-layout">
+            <div class="table-area"><h4 id="headBhukti">ဘုတ္တိ</h4><table><thead><tr><th class="col-gyo">ဂြိုဟ်</th><th>စရက်/အချိန်</th><th>ဆုံးရက်/အချိန်</th></tr></thead><tbody id="thulaBhuktiBody"></tbody></table></div>
+            <div class="table-area"><h4 id="headVibhukti">ဝိဘုတ္တိ</h4><table><thead><tr><th class="col-gyo">ဂြိုဟ်</th><th>စရက်/အချိန်</th><th>ဆုံးရက်/အချိန်</th></tr></thead><tbody id="thulaVibhuktiBody"></tbody></table></div>
+            <div class="table-area"><h4 id="headPrana">ပရာဏ</h4><table><thead><tr><th class="col-gyo">ဂြိုဟ်</th><th>စရက်/အချိန်</th><th>ဆုံးရက်/အချိန်</th></tr></thead><tbody id="thulaPranaBody"></tbody></table></div>
+        </div>
+
+        <hr class="thick-line">
+        <h4 style="border-bottom: 2px solid #2ecc71; color: #2ecc71;">(ခ) သက်ရောက်ဒသာ ၃ ဆင့်</h4>
+        <div class="main-layout">
+            <div class="table-area"><h4 id="headTYAntara">သက်ရောက်အန္တရ</h4><table><thead><tr><th class="col-gyo">ဂြိုဟ်</th><th>စရက်/အချိန်</th><th>ဆုံးရက်/အချိန်</th></tr></thead><tbody id="antaraBody"></tbody></table></div>
+            <div class="table-area"><h4 id="headTYPratyantara">သက်ရောက်ပြတျန္တရ</h4><table><thead><tr><th class="col-gyo">ဂြိုဟ်</th><th>စရက်/အချိန်</th><th>ဆုံးရက်/အချိန်</th></tr></thead><tbody id="pratyantaraBody"></tbody></table></div>
+            <div class="table-area"><h4 id="headTYBhukti">သက်ရောက်ဘုတ္တိ</h4><table><thead><tr><th class="col-gyo">ဂြိုဟ်</th><th>စရက်/အချိန်</th><th>ဆုံးရက်/အချိန်</th></tr></thead><tbody id="tyBhuktiBody"></tbody></table></div>
+        </div>
+
+        <hr class="thick-line">
+        
+        <div style="background: #eef2f7; padding: 15px; border-radius: 8px;">
+            <div class="row" style="margin-bottom: 15px;">
+                <b>ဒသာစားရက်စွဲ:</b> 
+                <input type="number" id="kz_dd" class="box-dd" placeholder="DD" oninput="buildTineAll()">
+                <input type="number" id="kz_mm" class="box-mm" placeholder="MM" oninput="buildTineAll()">
+                <input type="number" id="kz_yyyy" class="box-yyyy" placeholder="YYYY" oninput="buildTineAll()">
+            </div>
+            <div class="tine-container">
+                <div class="tine-box">
+                    <h4 style="text-align:center; color:#e74c3c;">ဂြိုဟ်စားဒသာ</h4>
+                    <div class="btn-group" id="btnGyoGroup"></div>
+                    <div id="gTineResult" class="tine-flex"></div>
+                </div>
+                <div class="tine-box">
+                    <h4 style="text-align:center; color:#2ecc71;">သက်ရောက်ဒသာ</h4>
+                    <div class="btn-group" id="btnTyGroup"></div>
+                    <div id="tyTineResult" class="tine-flex"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="predictionBox" style="margin-top: 20px; padding: 15px; background: #fffde7; border: 2px solid #fbc02d; border-radius: 8px; display: none;">
+    <h4 id="predTitle" style="color: #f57f17; border-bottom: 2px solid #f57f17; text-align: center;">သက်ရောက်အဟော</h4>
+    <div id="predContent" style="font-size: 15px; line-height: 1.6; text-align: justify; color: #333;"></div>
+</div>
+</div>
+
+<script>
+    (function() {
+    // စက်ထဲမှာ ID ရှိပြီးသားလား ကြည့်မယ်၊ မရှိရင် အသစ်တစ်ခု ဆောက်မယ်
+    let uID = localStorage.getItem("device_unique_id");
+    if (!uID) {
+        // လူတစ်ဦးစီအတွက် မတူညီနိုင်တဲ့ ID တစ်ခုကို Random ထုတ်ပေးခြင်း
+        uID = "ID-" + Math.floor(Math.random() * 900000 + 100000); 
+        localStorage.setItem("device_unique_id", uID);
+    }
+
+    // ID ထဲက ဂဏန်းတွေကိုယူပြီး Secret Key တွက်တဲ့ပုံစံ (ဆရာ့စိတ်ကြိုက် ပြောင်းလို့ရပါတယ်)
+    const idDigits = uID.replace(/\D/g, ''); // ID ထဲက ဂဏန်းသီးသန့်ယူ
+    const secretHash = (parseInt(idDigits.slice(-3)) * 9 + 123).toString(); 
+
+    if (localStorage.getItem("app_auth_key") !== secretHash) {
+        document.body.innerHTML = `
+            <div style="text-align:center; margin-top:100px; font-family:sans-serif; padding:20px; line-height:1.6;">
+                <h2 style="color:red;">ဝင်ရောက်ခွင့် ကန့်သတ်ထားပါသည်</h2>
+                <p style="background:#eee; padding:15px; display:inline-block; border-radius:5px; font-size: 1.2em;">
+                    စက်၏ ID: <b style="color:blue;">${uID}</b>
+                </p>
+                <p>အထက်ပါ ID ကိုပေးပို့၍ အသုံးပြုခွင့် Key ကို ဝယ်ယူရန် <br> Viber <b>09697159190</b> သို့ဆက်သွယ်ပါ။</p>
+                <button id="auth-btn" style="padding:12px 25px; cursor:pointer; background:#3498db; color:white; border:none; border-radius:5px; font-size:1em;">Password ရိုက်ထည့်ရန်</button>
+            </div>
+        `;
+
+        document.getElementById('auth-btn').onclick = function() {
+            let key = prompt("အသုံးပြုခွင့် ကုဒ်နံပါတ် (Key) ကို ရိုက်ထည့်ပါ:");
+            if (key === secretHash) {
+                localStorage.setItem("app_auth_key", key);
+                alert("ကုဒ်နံပါတ် မှန်ကန်ပါသည်။ အားလုံးကို အသုံးပြုနိုင်ပါပြီ။");
+                location.reload();
+            } else {
+                alert("ကုဒ်နံပါတ် မမှန်ကန်ပါ။");
+            }
+        };
+        window.stop(); 
+    }
+})();
+function getMyanmarYear(dateString) {
+    if (!dateString) return null;
+    const d = new Date(dateString);
+    let mYear = d.getFullYear() - 638;
+    // 0=Jan, 1=Feb, 2=Mar, 3=Apr (ဧပြီ ၁၇ မတိုင်ခင်ဆိုလျှင် ၁ နှစ် ထပ်နှုတ်)
+    if (d.getMonth() < 3 || (d.getMonth() === 3 && d.getDate() < 17)) mYear--;
+    return mYear;
+}
+   // --- ဤအပိုင်းကို Script အဖွင့်အောက်တွင် အစားထိုးထည့်ပါ ---
+    window.onload = function() {
+        // sessionStorage မှ ဒေတာများယူခြင်း
+        const sName = sessionStorage.getItem('sharedName');
+        const sDd = sessionStorage.getItem('shared_dd');
+        const sMm = sessionStorage.getItem('shared_mm');
+        const sYyyy = sessionStorage.getItem('shared_yyyy');
+        const cDd = sessionStorage.getItem('c_dd');
+        const cMm = sessionStorage.getItem('c_mm');
+        const cYyyy = sessionStorage.getItem('c_yyyy');
+        const sPlanet = sessionStorage.getItem('sharedPlanet'); // page2 မှ လာသော သက်ရောက်ဂြိုဟ်
+
+        // Input Box များထဲသို့ ဒေတာဖြည့်ခြင်း
+        if (sName) document.getElementById('name').value = sName;
+        if (sDd) document.getElementById('dd').value = sDd;
+        if (sMm) document.getElementById('mm').value = sMm;
+        if (sYyyy) document.getElementById('yyyy').value = sYyyy;
+        if (cDd) document.getElementById('c_dd').value = cDd;
+        if (cMm) document.getElementById('c_mm').value = cMm;
+        if (cYyyy) document.getElementById('c_yyyy').value = cYyyy;
+
+        // --- အဓိက ပြင်ဆင်ချက်- ၁နှစ်သက်ရောက်ကို Auto ရွေးချယ်ခြင်း ---
+        if (sPlanet !== null && sPlanet !== undefined) {
+            document.getElementById('thetYauk').value = sPlanet;
+            currentTy = parseInt(sPlanet); // တွက်ချက်မှုအတွက်ပါ တန်ဖိုးသတ်မှတ်ခြင်း
+        }
+
+        // ဒေတာရှိလျှင် ချက်ချင်း တွက်ချက်ခိုင်းခြင်း
+        if (sYyyy && cYyyy) {
+            updateAll(); 
+        }
+    };
+    const gyoYears = {1:6, 2:15, 3:8, 4:17, 0:10, 5:19, 8:12, 6:21};
+    const athalagOrder = [1, 2, 3, 4, 0, 5, 8, 6];
+    const tanSiMap = {1:4, 2:0, 3:5, 4:5, 0:6, 5:1, 8:2, 6:3};
+    const angawijjaOrder = [1, 4, 0, 3, 6, 2, 5];
+
+    let thulaList = [], tAntaraList = [], tPratyantaraList = [], tBhuktiList = [], tVibhuktiList = [];
+    let tYaukAntList = [], tYaukPratList = [];
+    let currentGyo = 1, currentTy = 1;
+
+    // Default Dates
+    const n = new Date();
+    document.getElementById('kz_dd').value = n.getDate();
+    document.getElementById('kz_mm').value = n.getMonth() + 1;
+    document.getElementById('kz_yyyy').value = n.getFullYear();
+
+    function formatFullDate(ts) {
+        let d = new Date(ts);
+        return `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()} (${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')})`;
+    }
+
+    function getStartTime() {
+        const d = parseInt(document.getElementById('dd').value), m = parseInt(document.getElementById('mm').value), y = parseInt(document.getElementById('yyyy').value);
+        const hh = parseInt(document.getElementById('b_hh').value) || 0, mm = parseInt(document.getElementById('b_min').value) || 0;
+        return (d && m && y) ? new Date(y, m-1, d, hh, mm).getTime() : null;
+    }
+
+    function getNowTime() {
+        const d = parseInt(document.getElementById('c_dd').value), m = parseInt(document.getElementById('c_mm').value), y = parseInt(document.getElementById('c_yyyy').value);
+        return (d && m && y) ? new Date(y, m-1, d, 12, 0).getTime() : null;
+    }
+
+    function updateAll() {
+        const startTs = getStartTime(), nowTs = getNowTime();
+        if(!startTs || !nowTs) return;
+        document.getElementById('resultArea').style.display = "block";
+        const bDate = new Date(startTs);
+        document.getElementById('dayDisplay').innerText = ["တနင်္ဂနွေ","တနင်္လာ","အင်္ဂါ","ဗုဒ္ဓဟူး","ကြာသပတေး","သောကြာ","စနေ"][bDate.getDay()];
+        document.getElementById('rahuRow').style.display = (bDate.getDay()===3) ? "inline-block" : "none";
+        document.getElementById('ageDisplay').innerText = ` (အသက် ${Math.floor((nowTs - startTs) / (365.25 * 24 * 60 * 60 * 1000)) + 1} နှစ်ထဲ)`;
+
+        let mwayGyo = (bDate.getDay() === 3 && document.getElementById('isRahu').value == "8") ? 8 : [1, 2, 3, 4, 5, 6, 0][bDate.getDay()];
+        let tRolling = startTs, tHtml = "", tStartIdx = athalagOrder.indexOf(mwayGyo);
+        thulaList = [];
+        for(let i=0; i<8; i++){
+            let gyo = athalagOrder[(tStartIdx + i) % 8], s = tRolling; 
+            tRolling += gyoYears[gyo] * 365.25 * 24 * 60 * 60 * 1000;
+            thulaList.push({gyo, s, e: tRolling, yr: gyoYears[gyo]});
+            tHtml += `<tr id="tr-${i}" class="${(nowTs >= s && nowTs < tRolling)?'current-dasa':''}">
+                <td><button class="btn-gyo" onclick="showThulaA(${i})">${gyo}</button></td>
+                <td>${formatFullDate(s)}</td><td>${formatFullDate(tRolling-1000)}</td></tr>`;
+        }
+        document.getElementById('thulaBody').innerHTML = tHtml;
+        let curT = thulaList.findIndex(t => nowTs >= t.s && nowTs < t.e);
+        showThulaA(curT !== -1 ? curT : 0);
+       
+       const tyVal = parseInt(document.getElementById('thetYauk').value);
+       currentTy = tyVal; // page2 ကလာတဲ့ ဂဏန်းကို ဒီမှာ သိမ်းလိုက်တာပါ
+       updateThetYauk(tyVal, bDate, nowTs); 
+    // --------------------------------
+       buildButtons(); buildTineAll();
+    }
+
+    // --- ဂြိုဟ်စားဒသာ Functions ---
+    function showThulaA(idx) {
+        document.querySelectorAll('#thulaBody tr').forEach(r => r.classList.remove('selected-row'));
+        if(document.getElementById(`tr-${idx}`)) document.getElementById(`tr-${idx}`).classList.add('selected-row');
+        const td = thulaList[idx]; document.getElementById('headAntara').innerText = `(${td.gyo}) ၏ အန္တရဒသာများ`;
+        let aRolling = td.s, aHtml = "", sIdx = athalagOrder.indexOf(td.gyo), nowTs = getNowTime();
+        tAntaraList = [];
+        for(let i=0; i<8; i++){
+            let gyo = athalagOrder[(sIdx + i) % 8], days = (td.yr * gyoYears[gyo] * 365.25) / 108, s = aRolling;
+            aRolling += days * 24 * 60 * 60 * 1000; tAntaraList.push({gyo, s, e: aRolling, d: days});
+            aHtml += `<tr id="ar-${i}" class="${(nowTs >= s && nowTs < aRolling)?'current-dasa':''}">
+                <td><button class="btn-gyo" onclick="showThulaP(${i})">${gyo}</button></td>
+                <td>${formatFullDate(s)}</td><td>${formatFullDate(aRolling-1000)}</td></tr>`;
+        }
+        document.getElementById('thulaAntaraBody').innerHTML = aHtml;
+        let curA = tAntaraList.findIndex(a => nowTs >= a.s && nowTs < a.e);
+        showThulaP(curA !== -1 ? curA : 0);
+    }
+
+    function showThulaP(idx) {
+        document.querySelectorAll('#thulaAntaraBody tr').forEach(r => r.classList.remove('selected-row'));
+        if(document.getElementById(`ar-${idx}`)) document.getElementById(`ar-${idx}`).classList.add('selected-row');
+        const ad = tAntaraList[idx]; document.getElementById('headPratyantara').innerText = `(${ad.gyo}) ၏ ပြတျန္တရဒသာများ`;
+        let pRolling = ad.s, pHtml = "", sIdx = athalagOrder.indexOf(ad.gyo), nowTs = getNowTime();
+        tPratyantaraList = [];
+        for(let i=0; i<8; i++){
+            let gyo = athalagOrder[(sIdx + i) % 8], days = (ad.d * gyoYears[gyo]) / 108, s = pRolling;
+            pRolling += days * 24 * 60 * 60 * 1000; tPratyantaraList.push({gyo, s, e: pRolling, d: days});
+            pHtml += `<tr id="pr-${i}" class="${(nowTs >= s && nowTs < pRolling)?'current-dasa':''}">
+                <td><button class="btn-gyo" onclick="showThulaB(${i})">${gyo}</button></td>
+                <td>${formatFullDate(s)}</td><td>${formatFullDate(pRolling-1000)}</td></tr>`;
+        }
+        document.getElementById('thulaPratyantaraBody').innerHTML = pHtml;
+        let curP = tPratyantaraList.findIndex(p => nowTs >= p.s && nowTs < p.e);
+        showThulaB(curP !== -1 ? curP : 0);
+    }
+
+    function showThulaB(idx) {
+        document.querySelectorAll('#thulaPratyantaraBody tr').forEach(r => r.classList.remove('selected-row'));
+        if(document.getElementById(`pr-${idx}`)) document.getElementById(`pr-${idx}`).classList.add('selected-row');
+        const pd = tPratyantaraList[idx]; document.getElementById('headBhukti').innerText = `(${pd.gyo}) ၏ ဘုတ္တိဒသာများ`;
+        let bRolling = pd.s, bHtml = "", sIdx = athalagOrder.indexOf(pd.gyo), nowTs = getNowTime();
+        tBhuktiList = [];
+        for(let i=0; i<8; i++){
+            let gyo = athalagOrder[(sIdx + i) % 8], days = (pd.d * gyoYears[gyo]) / 108, s = bRolling;
+            bRolling += days * 24 * 60 * 60 * 1000; tBhuktiList.push({gyo, s, e: bRolling, d: days});
+            bHtml += `<tr id="bh-${i}" class="${(nowTs >= s && nowTs < bRolling)?'current-dasa':''}">
+                <td><button class="btn-gyo" onclick="showThulaV(${i})">${gyo}</button></td>
+                <td>${formatFullDate(s)}</td><td>${formatFullDate(bRolling-1000)}</td></tr>`;
+        }
+        document.getElementById('thulaBhuktiBody').innerHTML = bHtml;
+        let curB = tBhuktiList.findIndex(b => nowTs >= b.s && nowTs < b.e);
+        showThulaV(curB !== -1 ? curB : 0);
+    }
+
+    function showThulaV(idx) {
+        document.querySelectorAll('#thulaBhuktiBody tr').forEach(r => r.classList.remove('selected-row'));
+        if(document.getElementById(`bh-${idx}`)) document.getElementById(`bh-${idx}`).classList.add('selected-row');
+        const bd = tBhuktiList[idx]; document.getElementById('headVibhukti').innerText = `(${bd.gyo}) ၏ ဝိဘုတ္တိဒသာများ`;
+        let vRolling = bd.s, vHtml = "", sIdx = athalagOrder.indexOf(bd.gyo), nowTs = getNowTime();
+        tVibhuktiList = [];
+        for(let i=0; i<8; i++){
+            let gyo = athalagOrder[(sIdx + i) % 8], days = (bd.d * gyoYears[gyo]) / 108, s = vRolling;
+            vRolling += days * 24 * 60 * 60 * 1000; tVibhuktiList.push({gyo, s, e: vRolling, d: days});
+            vHtml += `<tr id="vb-${i}" class="${(nowTs >= s && nowTs < vRolling)?'current-dasa':''}">
+                <td><button class="btn-gyo" onclick="showThulaPrana(${i})">${gyo}</button></td>
+                <td>${formatFullDate(s)}</td><td>${formatFullDate(vRolling-1000)}</td></tr>`;
+        }
+        document.getElementById('thulaVibhuktiBody').innerHTML = vHtml;
+        let curV = tVibhuktiList.findIndex(v => nowTs >= v.s && nowTs < v.e);
+        showThulaPrana(curV !== -1 ? curV : 0);
+    }
+
+    function showThulaPrana(idx) {
+        document.querySelectorAll('#thulaVibhuktiBody tr').forEach(r => r.classList.remove('selected-row'));
+        if(document.getElementById(`vb-${idx}`)) document.getElementById(`vb-${idx}`).classList.add('selected-row');
+        const vd = tVibhuktiList[idx]; document.getElementById('headPrana').innerText = `(${vd.gyo}) ၏ ပရာဏဒသာများ`;
+        let pRolling = vd.s, pHtml = "", sIdx = athalagOrder.indexOf(vd.gyo), nowTs = getNowTime();
+        for(let i=0; i<8; i++){
+            let gyo = athalagOrder[(sIdx + i) % 8], days = (vd.d * gyoYears[gyo]) / 108, s = pRolling;
+            pRolling += days * 24 * 60 * 60 * 1000;
+            pHtml += `<tr class="${(nowTs >= s && nowTs < pRolling)?'current-dasa':''}">
+                <td class="col-gyo">${gyo}</td><td>${formatFullDate(s)}</td><td>${formatFullDate(pRolling-1000)}</td></tr>`;
+        }
+        document.getElementById('thulaPranaBody').innerHTML = pHtml;
+    }
+
+    // --- သက်ရောက်ဒသာ Functions ---
+    function updateThetYauk(ty, bDate, nowTs) {
+        let curYear = new Date(nowTs).getFullYear();
+        let rDate = new Date(curYear, bDate.getMonth(), bDate.getDate(), bDate.getHours(), bDate.getMinutes());
+        if(nowTs < rDate.getTime()) rDate.setFullYear(rDate.getFullYear() - 1);
+        
+        document.getElementById('headTYAntara').innerText = `(${ty}) ၏ သက်ရောက်အန္တရများ`;
+        let rolling = rDate.getTime(), aHtml = "", sIdx = athalagOrder.indexOf(ty);
+        tYaukAntList = [];
+        for(let i=0; i<8; i++) {
+            let gyo = athalagOrder[(sIdx + i) % 8], days = (gyoYears[gyo] * 365.25) / 108, s = rolling;
+            rolling += days * 24 * 60 * 60 * 1000; 
+            tYaukAntList.push({gyo, s, e: rolling, d: days});
+            aHtml += `<tr id="tya-${i}" class="${(nowTs >= s && nowTs < rolling)?'current-dasa':''}">
+                <td><button class="btn-gyo" onclick="showTYP(${i})">${gyo}</button></td>
+                <td>${formatFullDate(s)}</td><td>${formatFullDate(rolling-1000)}</td></tr>`;
+        }
+        document.getElementById('antaraBody').innerHTML = aHtml;
+        let curIdx = tYaukAntList.findIndex(a => nowTs >= a.s && nowTs < a.e);
+        showTYP(curIdx !== -1 ? curIdx : 0);
+    }
+
+    function showTYP(idx) {
+        document.querySelectorAll('#antaraBody tr').forEach(r => r.classList.remove('selected-row'));
+        if(document.getElementById(`tya-${idx}`)) document.getElementById(`tya-${idx}`).classList.add('selected-row');
+        const ad = tYaukAntList[idx]; 
+        document.getElementById('headTYPratyantara').innerText = `(${ad.gyo}) ၏ သက်ရောက်ပြတျန္တရများ`;
+        let rolling = ad.s, pHtml = "", sIdx = athalagOrder.indexOf(ad.gyo), nowTs = getNowTime();
+        tYaukPratList = [];
+        for(let i=0; i<8; i++) {
+            let gyo = athalagOrder[(sIdx + i) % 8], days = (ad.d * gyoYears[gyo]) / 108, s = rolling;
+            rolling += days * 24 * 60 * 60 * 1000; 
+            tYaukPratList.push({gyo, s, e: rolling, d: days});
+            pHtml += `<tr id="typ-${i}" class="${(nowTs >= s && nowTs < rolling)?'current-dasa':''}">
+                <td><button class="btn-gyo" onclick="showTYB(${i})">${gyo}</button></td>
+                <td>${formatFullDate(s)}</td><td>${formatFullDate(rolling-1000)}</td></tr>`;
+        }
+        document.getElementById('pratyantaraBody').innerHTML = pHtml;
+        let curIdx = tYaukPratList.findIndex(p => nowTs >= p.s && nowTs < p.e);
+        showTYB(curIdx !== -1 ? curIdx : 0);
+    }
+
+    function showTYB(idx) {
+        document.querySelectorAll('#pratyantaraBody tr').forEach(r => r.classList.remove('selected-row'));
+        if(document.getElementById(`typ-${idx}`)) document.getElementById(`typ-${idx}`).classList.add('selected-row');
+        const pd = tYaukPratList[idx]; 
+        document.getElementById('headTYBhukti').innerText = `(${pd.gyo}) ၏ သက်ရောက်ဘုတ္တိများ`;
+        let rolling = pd.s, bHtml = "", sIdx = athalagOrder.indexOf(pd.gyo), nowTs = getNowTime();
+        for(let i=0; i<8; i++) {
+            let gyo = athalagOrder[(sIdx + i) % 8], days = (pd.d * gyoYears[gyo]) / 108, s = rolling;
+            rolling += days * 24 * 60 * 60 * 1000;
+            bHtml += `<tr class="${(nowTs >= s && nowTs < rolling)?'current-dasa':''}">
+                <td class="col-gyo">${gyo}</td><td>${formatFullDate(s)}</td><td>${formatFullDate(rolling-1000)}</td></tr>`;
+        }
+        document.getElementById('tyBhuktiBody').innerHTML = bHtml;
+    }
+
+    // --- တိုင်တွက်ချက်မှု Functions ---
+    function buildButtons() {
+        let gBtns = athalagOrder.map(g => `<button class="btn-select ${currentGyo==g?'active':''}" onclick="setGyo(${g})">${g}</button>`).join('');
+        document.getElementById('btnGyoGroup').innerHTML = gBtns;
+        let tyBtns = athalagOrder.map(g => `<button class="btn-select ${currentTy==g?'active':''}" onclick="setTy(${g})">${g}</button>`).join('');
+        document.getElementById('btnTyGroup').innerHTML = tyBtns;
+    }
+
+    function setGyo(g) { currentGyo = g; buildButtons(); buildTineAll(); }
+    function setTy(g) { currentTy = g; buildButtons(); buildTineAll(); }
+
+    function buildTineAll() {
+        const mwayD = parseInt(document.getElementById('dd').value), mwayM = parseInt(document.getElementById('mm').value), mwayY = parseInt(document.getElementById('yyyy').value);
+        const kzD = parseInt(document.getElementById('kz_dd').value), kzM = parseInt(document.getElementById('kz_mm').value), kzY = parseInt(document.getElementById('kz_yyyy').value);
+        if(!mwayY || !kzY) return;
+
+        const bDate = new Date(mwayY, mwayM-1, mwayD);
+        let mwayGyo = (bDate.getDay() === 3 && document.getElementById('isRahu').value == "8") ? 8 : [1, 2, 3, 4, 5, 6, 0][bDate.getDay()];
+        
+        // --- အသစ်ပြင်ဆင်လိုက်သောအပိုင်း ---
+    // ၁။ မွေးသက္ကရာဇ် (မြန်မာနှစ်) ကို တိကျစွာယူခြင်း
+    const mwayDateStr = `${mwayY}-${mwayM}-${mwayD}`;
+    const myearMway = getMyanmarYear(mwayDateStr);
+
+    // ၂။ ကောဇာ (တွက်သည့်ရက်) မြန်မာနှစ်ကို တိကျစွာယူခြင်း
+    const kzDateStr = `${kzY}-${kzM}-${kzD}`;
+    const myearKz = getMyanmarYear(kzDateStr);
+
+    // ဇေယျတိုင်အတွက် အကြွင်းရှာခြင်း (မြန်မာနှစ် - ၁ ကို ၇ နဲ့စား)
+    let zMway = buildZeyaData((myearMway - 1) % 7);
+    let zKz = buildZeyaData((myearKz - 1) % 7);
+    // -----------------------------
+        
+        let aG = buildAttaData(currentGyo); 
+        let pG = buildParaData(aG, mwayGyo);
+        let aTy = buildAttaData(currentTy); 
+        let pTy = buildParaData(aTy, mwayGyo);
+
+        document.getElementById('gTineResult').innerHTML = renderTineFlex(zMway, aG, pG, mwayGyo, "မူ");
+        document.getElementById('tyTineResult').innerHTML = renderTineFlex(zKz, aTy, pTy, mwayGyo, "ကော");
+        showThetYaukPrediction(currentTy);
+    }
+
+    function buildZeyaData(rem) {
+        let res = [], startIdx = angawijjaOrder.indexOf(rem);
+        for(let i=0; i<7; i++) res.push(angawijjaOrder[(startIdx + i) % 7]);
+        return res;
+    }
+
+    function buildAttaData(gyo) {
+        let t = {}, startVal = tanSiMap[gyo];
+        const seq = [2, 1, 0, 6, 5, 4, 3]; // စီး, ပြ, ထိပ်, ခြေ, တိက္ခ, မန္ဒ, ကပ်
+        let curr = startVal;
+        for(let h of seq) { t[h] = curr; curr = (curr + 1) % 7; }
+        return t;
+    }
+
+    function buildParaData(atta, mway) {
+        let mRem = (mway === 8) ? 4 : mway;
+        let startH = 2; // Default စီး
+        if(atta[0]===mRem) startH=2; 
+        else if(atta[1]===mRem) startH=1; 
+        else if(atta[2]===mRem) startH=0;
+        else if(atta[3]===mRem) startH=6; 
+        else if(atta[4]===mRem) startH=5; 
+        else if(atta[5]===mRem) startH=4; 
+        else if(atta[6]===mRem) startH=3;
+
+        let t = {}; const seq = [2, 1, 0, 6, 5, 4, 3];
+        let sIdx = seq.indexOf(startH), curr = mRem;
+        for(let i=0; i<7; i++) { t[seq[(sIdx + i) % 7]] = curr; curr = (curr + 1) % 7; }
+        return t;
+    }
+
+    function renderTineFlex(zeya, atta, para, mway, label) {
+        let mRem = (mway === 8) ? 4 : mway;
+        const isM = (v) => v === mRem ? 'mway-highlight' : '';
+        let h = `<div class="tine-col"><div class="tine-head">${label}</div>`;
+        zeya.forEach((v, i) => { if(i===3) h+=`<div class="bar"></div>`; h+=`<div class="tine-cell">${v}</div>`; });
+        h += `</div><div style="width:2px; background:#ccc; margin-top:15px;"></div>`;
+        h += `<div class="tine-col"><div class="tine-head">အတ္တ</div>`;
+        [0,1,2,99,3,4,5,6].forEach(i => { if(i===99) h+=`<div class="bar"></div>`; else h+=`<div class="tine-cell ${isM(atta[i])}">${atta[i]}</div>`; });
+        h += `</div><div class="tine-col"><div class="tine-head">ပရ</div>`;
+        [0,1,2,99,3,4,5,6].forEach(i => { if(i===99) h+=`<div class="bar"></div>`; else h+=`<div class="tine-cell ${isM(para[i])}">${para[i]}</div>`; });
+        h += `</div>`;
+        return h;
+    }
+  // ၁။ သက်ရောက်အဟော ဒေတာများ
+const thetYaukPredictions = {
+    1: "<b>(၁) တနင်္ဂနွေ ဒသာသက်ရောက်အဟော(ကပ်ဂြိုဟ်များနှင့်ညှိ၍ဟောပါ)</b><br>နိုင်ငံခြားခရီး၊ ၊ဘုရားဖူးခရီးသွားရခြင်း၊ဆွေမျိုးများကူညီမစခြင်း၊ဆွေမျိုးဧည့်သည်ရောက်ခြင်း။မိတ်ပျက်ခြင်း၊ ပညာရေး ရပ်နား ရခြင်း။မုဆိုးမဧည့်သည်အိမ်ရောက်၍အမှုပေါ်ခြင်း။ရွှေဝင်ခြင်း၊သားသမီးဝင်ခြင်း၊၊ဘုရားဆင်းတု၊ရှင်သီဝလိဆင်းတုဝင်ခြင်း။ လက်စွပ်ဝင်ခြင်း၊အောက်လမ်းဆရာရောက်လာခြင်း၊စက်ပစ္စည်း၊စစ်ဘက်ဆိုင်များနှင့်အကျိုးပြုခြင်း။ငွေအတွက်သောကများ ခြင်း၊ငွေထွက်များခြင်း၊ငွေကြေးဆုံးရှုံးခြင်း။အလုပ်မကောင်းခြင်း၊အလုပ်မှာရန်ပေါ်ခြင်း၊အလုပ်မှရပ်နားရခြင်း၊အလုပ်နှင့်ပတ်သက်၍အမှုအခင်းများဖြစ်ပေါ်ခြင်း။၊မင်းစိုးရာဇာနှင့်ပတ်သက်၍အပြစ်ပေါ်ခြင်း၊အချုပ်အနှောင်ခံရတတ်ခြင်း။အိမ်မီးလောင်တတ်ခြင်း။",
+    2: "<b>(၂) တနင်္လာ ဒသာသက်ရောက်အဟော(ကပ်ဂြိုဟ်များနှင့်ညှိ၍ဟောပါ)</b><br>ငွေဝင်ကောင်းခြင်း၊ထီပေါက်သကဲ့သို့ငွေဝင်ခြင်း။ငွေအတွက်စိတ်ချမ်းသာရခြင်း၊အမွေရခြင်း။ အလုပ်မကောင်းခြင်း၊ အလုပ်၌ စိတ် မဝင်စားခြင်း၊အလုပ်ပြောင်းရွှေ့လိုခြင်း။မင်းစိုးရာဇာနှင့်ပတ်သက်၍စိတ်ချမ်းသာရခြင်း၊၊ရာထူးတက်ခြင်း၊၊ထီပေါက်ခြင်း၊နာရီ။ နားကပ်၊ထီးဝင်ခြင်း၊အနီးခရီးခဏခဏသွားရခြင်း၊ဇနီး၏ကူညီမှုကိုရခြင်း။ဆွေမျိုးများကိုကူညီပေးရခြင်း။မိတ်ဆွေအတွက် သောကရောက်ခြင်း၊စာမေးပွဲကျတတ်ခြင်း၊သမီးအိမ်မှထွက်သွားခြင်း။ရွှေထွက်ခြင်း၊ရွှေလိမ်ခံရခြင်း၊သားနှင့်စကားများခြင်း၊သားအိမ်မှထွက်သွားခြင်း၊သားတော်လှန်တတ်ခြင်း။စက်ထွက်ခြင်း၊ဆီးရောဂါဖြစ်ခြင်း၊မျက်စိရောဂါရခြင်း၊ဆေးမှားခြင်း၊အောက်လူ တော်လှန်တတ်ခြင်း။",
+    3: "<b>(၃) အင်္ဂါ ဒသာသက်ရောက်အဟော(ကပ်ဂြိုဟ်များနှင့်ညှိ၍ဟောပါ)</b><br>မင်းစိုးရာဇာမစခြင်း၊မင်းအကျွမ်းဝင်ခြင်း၊ဘုန်းတန်ခိုးကြီးခြင်း၊နားကပ်၊ထီးဝင်ခြင်း။ခရီးသွားရခြင်း၊အဝေးနေဆွေမျိုးများအတွက်စိတ်ဆင်းရဲစရာကြုံခြင်း၊သုခိုးခိုးခံရခြင်း၊ဇနီးကျန်းမာ‌ရေးချို့တဲ့ခြင်း၊ပညာသင်ကြားရခြင်း၊မိတ်ဆွေကောင်းမစခြင်း၊စာမေးပွဲ အောင်ခြင်း၊မိန်းမရခြင်း၊ရွှေဝင်ခြင်း၊ရွှေထီးဝင်ခြင်း၊သားသမီးရခြင်း၊အိမ်ဖော်ထွက်ပြေးခြင်း၊အောက်လူများအကောက်ကြံခြင်း ၊ဆေးရုံဆေးခန်းရောက်ခြင်း။ငွေသူခိုးခိုးခံရခြင်း၊ငွေလိမ်ခံရခြင်း၊အကြွေးတင်ခြင်း၊ငွေအတွက်သောကရောက်ရခြင်း၊ငွေအတွက် ဒေါသဖြစ်စရာကြုံခြင်း၊အလုပ်မကောင်းခြင်း၊အလုပ်မှထွက်ရခြင်း၊အလုပ်မှရပ်နားခြင်း၊အလုပ်မရှိခြင်း	",
+    4: "<b>(၄) ဗုဒ္ဓဟူး ဒသာသက်ရောက်အဟော(ကပ်ဂြိုဟ်များနှင့်ညှိ၍ဟောပါ)</b><br>မင်းစိုးရာဇာမစခြင်း၊မင်းအကျွမ်းဝင်ခြင်း၊ဘုန်းတန်ခိုးကြီးခြင်း၊နားကပ်၊ထီးဝင်ခြင်း။ခရီးသွားရခြင်း၊အဝေးနေဆွေမျိုးများအတွက်စိတ်ဆင်းရဲစရာကြုံခြင်း၊သုခိုးခိုးခံရခြင်း၊ဇနီးကျန်းမာ‌ရေးချို့တဲ့ခြင်း၊ပညာသင်ကြားရခြင်း၊မိတ်ဆွေကောင်းမစခြင်း၊စာမေးပွဲ အောင်ခြင်း၊မိန်းမရခြင်း၊ရွှေဝင်ခြင်း၊ရွှေထီးဝင်ခြင်း၊သားသမီးရခြင်း၊အိမ်ဖော်ထွက်ပြေးခြင်း၊အောက်လူများအကောက်ကြံခြင်း ၊ဆေးရုံဆေးခန်းရောက်ခြင်း။ငွေသူခိုးခိုးခံရခြင်း၊ငွေလိမ်ခံရခြင်း၊အကြွေးတင်ခြင်း၊ငွေအတွက်သောကရောက်ရခြင်း၊ငွေအတွက် ဒေါသဖြစ်စရာကြုံခြင်း၊အလုပ်မကောင်းခြင်း၊အလုပ်မှထွက်ရခြင်း၊အလုပ်မှရပ်နားခြင်း၊အလုပ်မရှိခြင်း",
+    5: "<b>(၅) ကြာသပတေး ဒသာသက်ရောက်အဟော(ကပ်ဂြိုဟ်များနှင့်ညှိ၍ဟောပါ)</b><br>စိန်၊စက်ဝင်ခြင်း၊အောက်လူများအကျိုးပြုခြင်း၊စက်မှုဖြင့်အောင်မြင်ခြင်း၊မိန်းမများတွင်ခင်ပွန်းသည်ကြောင့်ဂုဏ်တက်ခြင်း၊ငွေအထွက်များခြင်း၊ငွေလိမ်ခံရခြင်း၊အကြွေးတင်ခြင်း၊ငွေအတွက်သောကရောက်ရခြင်း၊မိခင်ကျန်းမာရေးညံ့ခြင်း၊အလုပ်ကောင်းခြင်း၊လာဘ်လာဘပေါများခြင်း၊အလုပ်သစ်ရခြင်း၊ရာထူးတက်ခြင်း၊ကိုယ်ဝန်ဆောင်ဧည့်သည်ရောက်၍ပြဿနာပေါ်ခြင်း၊နွား၊နားကပ်၊ ထီး၊ဘိနပ်ဝင်ခြင်း၊ဆွေမျိုးများအတွက်သောကရောက်ရခြင်း၊သောကနှင့်ခရီးသွားရခြင်း၊ဆွေမျိုးများကိုအကူအညီပေးရခြင်း၊ ဇနီးမယားကျန်းမာရေးညံ့ခြင်း၊သို့မဟုတ် ဇနီးနှင့်ရန်ပေါ်ခြင်း၊မိတ်ဟောင်းပျက်ခြင်း၊၊အမွေ၊မြေ ပြဿနာပေါ်ခြင်း၊မိန်းမကြောင့် ဂုဏ်သိက္ခာပျက်ရခြင်း၊သမီးအတွက်ဒေါသဖြစ်ရခြင်း။သားကျန်းမာရေးချို့တဲ့ခြင်း၊ရွှေထွက်ခြင်း၊လူလိမ်ခံရခြင်း၊စကားများရခြင်း၊",
+    6: "<b>(၆) သောကြာ ဒသာသက်ရောက်အဟော(ကပ်ဂြိုဟ်များနှင့်ညှိ၍ဟောပါ)</b><br>ပညာကောင်းရခြင်း၊မိတ်ဆွေကောင်းမစခြင်း၊ဆရာကောင်းများနှင့်ပေါင်းသင်းဆက်ဆံရခြင်း၊စကားများရခြင်း ၊သားအိမ်မှထွက်သွားခြင်း၊ရွှေလိမ်ခံရခြင်း၊နှလုံးရောဂါရခြင်း။စက်ပစ္စည်းဝင်ခြင်း၊စက်မှုဖြင့်အောင်မြင်ခြင်း၊ငွေဝင်မည်။ သို့သော် ငွေကိုပင်ပန်းစွာရှာဖွေရခြင်း၊အလုပ်မကောင်းခြင်း၊အလုပ်မှာရန်ပေါ်ခြင်း၊အလုပ်ပြောင်း‌ရွှေ့ရခြင်း၊မင်းပြစ်မင်းဒဏ်သင့်ခြင်း၊အစစ်အဆေးခံရခြင်း၊ရိုးရ,နှောက်ခြင်း။နတ်ဖမ်းစားခြင်း၊ထီး၊နားကပ်၊ဘိနပ်ပျောက်ခြင်း။အောက်လူတော်လှန်ခြင်း။ ပြောင်းသောခရီးသွားရခြင်း၊နိုင်ငံခြားခရီးသွားရခြင်း၊ဆွေမျိုးများအတွက်စိတ်ညစ်စရုကြုံခြင်း၊ဇနီးထွက်တတ်ခြင်း",
+    0: "<b>(၀) စနေ ဒသာသက်ရောက်အဟော(ကပ်ဂြိုဟ်များနှင့်ညှိ၍ဟောပါ)</b><br>အလုပ်ကောင်းခြင်း၊ရွှင်လန်းခြင်း၊အလုပ်တိုးချဲ့ရခြင်း၊ရာထူးတက်ခြင်း၊မျက်စိတိမ်စွဲခြင်း၊နတ်ညှိုးခြင်း၊ရုံးရောက်တတ်ခြင်း၊သက်သေလိုက်ရခြင်း၊မင်းအစိုးရနှင့်ပတ်သက်၍စိတ်သောကရောက်ခြင်းများကိုဖြစ်စေတတ်သည်။စီးပွားရေးခရီးသွားရခြင်း၊ဆွေမျိုး ဧည့်သည်ရောက်ခြင်း၊အိမ်သစ်ဆောက်ရခြင်း၊သောကြာနံနှင့်ပတ်သက်၍စီးပွားဖြစ်ခြင်း။ပညာရေးတွင်ကြိုးစားနိုင်မှအောင်မြင် ခြင်း၊မိန်းမဧည်သည်ရောက်ခြင်း၊ဆရာသမားငြိုငြင်ခံရခြင်း၊ရွှေပေါင်ထားခြင်း၊ရွှေလိမ်ခံရခြင်း၊သားအတွက်စိတ်သောကရောက် ခြင်း၊ဆီးရောဂါရခြင်း၊စက်ထွက်ခြင်း၊စက်ဖြင့်ထိခိုက်မှုဖြစ်ခြင်း၊ဆေးမှားခြင်း၊အောက်လူတော်လှန်တတ်ခြင်း၊ငွေထွက်များခြင်း၊ နာရေးကြောင့်ငွေကုန်ခြင်း၊ငွေကျပျောက်ခြင်း၊ငွေအတွက်သောကရောက်ခြင်း၊မိခင်ကျန်းမာရေးညံ့ခြင်း။",
+    8: "<b>(၈) ရာဟု ဒသာသက်ရောက်အဟော(ကပ်ဂြိုဟ်များနှင့်ညှိ၍ဟောပါ)</b><br>ဘုရားဆင်းတု၊ကြွလာခြင်း၊ဓာတ်တော်ကြွလာခြင်း၊ရွှေဝင်ခြင်း၊လူအများနှင့်ပတ်သက်သောအလုပ်အကျိုးပေးခြင်း၊ အစွပ်အစွဲခံရခြင်း၊ဆေးမိအစာမိကြုံခြင်း၊ဆေးမှားခြင်း၊အောက်လူတော်လှန်ခြင်း၊ဝင်ငွေကောင်းခြင်း၊ငွေအတွက်စိတ်ချမ်းသာရ ခြင်း၊အမွေရခြင်း၊အကြွေးဟောင်းများပြန်ရခြင်း၊အလုပ်များခြင်း၊အလုပ်ကောင်းခြင်း၊လှုပ်ရှားပင်ပန်းရခြင်း။ရိုးရာပျက်ခြင်း၊မင်းစိုးရာဇာနှင့်ပတ်သက်၍သောကရောက်ခြင်း၊နွားထွက်ခြင်း၊ထီးပျောက်ခြင်း၊နားကပ်ထွက်ခြင်း။နာရေးခရီးသွားရခြင်း၊သုတ်ပျက် တတ်ခြင်း၊ဇနီးနှင့်အဆင်မပြေဖြစ်ခြင်း။နှလုံးရောဂါထခြင်း၊မြေယာထွက်ခြင်း၊အမွေအတွက်ရန်ပေါ်ခြင်း၊စာမေးပွဲကျခြင်း၊ဆရာသမားများအတွက်၊စိတ်ဆင်းရဲရခြင်း။",
+};
+
+// ၂။ အဟောကို Box ထဲတွင် ထုတ်ပြမည့် Function
+function showThetYaukPrediction(gyoNo) {
+    const box = document.getElementById('predictionBox');
+    const content = document.getElementById('predContent');
+    const title = document.getElementById('predTitle');
+    
+    if (thetYaukPredictions[gyoNo]) {
+        box.style.display = "block";
+        title.innerText = `(${gyoNo})ဒသာ သက်ရောက် အဟောစာတမ်း`;
+        content.innerHTML = thetYaukPredictions[gyoNo];
+    }
+}
+// Right-click (ညာကလစ်) ကို ပိတ်ထားရန်
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        alert("မူပိုင်ခွင့်အရ ညာကလစ်နှိပ်ခြင်းကို ခွင့်မပြုပါ။");
+    });
+
+    // Keyboard Shortcuts (F12, Ctrl+Shift+I, Ctrl+U) များကို ပိတ်ရန်
+    document.onkeydown = function(e) {
+        if (e.keyCode == 123) { // F12
+            return false;
+        }
+        if (e.ctrlKey && e.shiftKey && e.keyCode == 'I'.charCodeAt(0)) { // Ctrl+Shift+I
+            return false;
+        }
+        if (e.ctrlKey && e.shiftKey && e.keyCode == 'C'.charCodeAt(0)) { // Ctrl+Shift+C
+            return false;
+        }
+        if (e.ctrlKey && e.shiftKey && e.keyCode == 'J'.charCodeAt(0)) { // Ctrl+Shift+J
+            return false;
+        }
+        if (e.ctrlKey && e.keyCode == 'U'.charCodeAt(0)) { // Ctrl+U (View Source)
+            return false;
+        }
+    };
+
+</script>
+</body>
+</html>
